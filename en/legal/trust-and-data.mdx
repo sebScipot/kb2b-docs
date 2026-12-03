@@ -9,7 +9,7 @@ lang: "en"
 
 For an initial security and compliance evaluation — current state, stated plainly:
 
-- **Primary infrastructure and data storage and processing run in the European Union.** The app runs on Fly.io in Frankfurt (`fra`); data lives in AWS `eu-central-1` (databases, files, queues) and Pinecone `eu-central-1` (vector index). Meeting audio capture and transcription (Recall.ai, `eu-central-1`) and product analytics (PostHog EU cloud) also run in the EU. Transitional note: frozen US backups are scheduled for deletion by 2026-08-16.
+- **Primary infrastructure and data storage and processing run in the European Union.** The app runs on Fly.io in Frankfurt (`fra`); data lives in AWS `eu-central-1` (databases, files, queues, and the vector index on Amazon S3 Vectors). Meeting audio capture and transcription (Recall.ai, `eu-central-1`) and product analytics (PostHog EU cloud) also run in the EU. Transitional note: frozen US backups are scheduled for deletion by 2026-08-16.
 - **What still processes in the US:** LLM inference (OpenAI, Anthropic) under their commercial API terms, and transactional email (Resend) — see the sub-processor table below.
 - **Retention and deletion:** one policy per data type in the [section below](#retention-and-deletion). The short version: meeting audio expires on its own (7 days at the provider); everything else is kept until you delete it, and deletion is real — cascading to facts, embeddings, files and the provider's copy, out of backups within 35 days at most.
 - **Recording consent documented** — see [Recording policy](/en/legal/recording-policy).
@@ -49,8 +49,7 @@ All customer data flows go through the services below. The AI providers (OpenAI,
 | Sub-processor | Purpose | Customer data | Region | Transfer safeguard |
 |---|---|---|---|---|
 | Fly.io | Application hosting | All application traffic; kb2b database | EU (Frankfurt, `fra`) | [DPA](https://fly.io/documents/) with SCCs · [DPF](https://www.dataprivacyframework.gov/list) active |
-| AWS | Databases, file storage, queues, backups | Documents, transcripts, meeting audio archive, chat content | EU (`eu-central-1`) | [DPA](https://aws.amazon.com/compliance/gdpr-center/) with SCCs · [DPF](https://www.dataprivacyframework.gov/participant/5776) active |
-| Pinecone | Vector search | Fact embeddings and identifiers (no raw text) | EU (`eu-central-1`) | [DPA](https://www.pinecone.io/legal/data-processing-addendum/) with SCCs |
+| AWS | Databases, file storage, vector search, queues, backups | Documents, transcripts, meeting audio archive, chat content; fact embeddings and identifiers (no raw text) | EU (`eu-central-1`) | [DPA](https://aws.amazon.com/compliance/gdpr-center/) with SCCs · [DPF](https://www.dataprivacyframework.gov/participant/5776) active |
 | OpenAI | Fact extraction, synthesis, embeddings | Document excerpts, facts, queries | US | [DPA](https://openai.com/policies/data-processing-addendum/) with SCCs · contract with OpenAI Ireland Ltd. |
 | Anthropic | Chat answers and summaries | Questions, facts, transcripts | US | [DPA](https://www.anthropic.com/legal/data-processing-addendum) with SCCs · contract with Anthropic Ireland, Limited |
 | Recall.ai (Hyperdoc Inc.) | Meeting audio capture and transcription | Raw audio, transcripts (auto-deleted after 7 days on their side, and immediately when you delete the meeting) | EU (Frankfurt, `eu-central-1`) | [DPA](https://www.recall.ai/data-processing-agreement) with SCCs |
