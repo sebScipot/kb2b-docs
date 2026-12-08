@@ -274,8 +274,7 @@
   },
   "integrations": {
     "cookies": {
-      "key": "kb2b_docs_analytics_consent",
-      "value": "accepted"
+      "key": "kb2b_docs_analytics_consent"
     }
   },
   "redirects": []

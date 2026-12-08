@@ -25,12 +25,19 @@
 // - before_send cuts `$current_url`, `$referrer`, `$pathname` and the other URL/referrer properties at "?" and
 //   "#". The utm_* properties are separate properties that PostHog fills in before before_send, so they stay.
 //
-// Mintlify: docs.json has `integrations.cookies = { key: "kb2b_docs_analytics_consent", value: "accepted" }`. Mintlify then
-// turns its own analytics (mintlify_anonymous_id in localStorage, mintlify_session_id in sessionStorage, the
-// docs.content.view events sent to /_mintlify/api/v1/e) on only when that localStorage item has that value.
-// We keep the item in step with the choice: written when the visitor has accepted (and no DNT/GPC), removed
-// otherwise. Mintlify reads the item again on each page change, so after "Accept" its analytics starts with the
-// next navigation or page load, and after a withdrawal we reload the page so that it stops at once.
+// Mintlify: docs.json has `integrations.cookies = { key: "kb2b_docs_analytics_consent" }` WITHOUT a `value`. Mintlify's client then starts
+// with its analytics off (no mintlify_anonymous_id, no mintlify_session_id, no docs.content.view event sent to
+// /_mintlify/api/v1/e) and keeps waiting for a consent manager: it looks for `window.Osano.cm` (every 250 ms, then every
+// 2 s), takes `cm.analytics` as the state and follows the `osano-cm-consent-saved` event
+// (`{ ANALYTICS: "ACCEPT" | "DENY" }`). This file defines that small `window.Osano.cm` and keeps it in step with the
+// choice: analytics true only when the visitor has accepted (and no DNT/GPC). So Mintlify's analytics can only start
+// after this script has said so, and it counts the page where the visitor accepted, as PostHog does.
+// Why not a localStorage item with `value`: Mintlify reads it once when the page mounts, before this script runs (custom
+// JS is loaded after hydration). A visitor who withdrew on the main site, or whose choice cookie expired, still had the
+// item from an earlier "accept" on this origin, and Mintlify sent a docs.content.view (full URL, with ? and #) first.
+// Failing closed: if this script does not run or Mintlify changes how it looks for a consent manager, nothing is sent.
+// After a withdrawal Mintlify reloads the page by itself when its state goes true -> false; we also reload as a fallback.
+// (`analytics` is false from the moment of the withdrawal; the page stays up a moment so that the PostHog notice goes out.)
 (function () {
   if (window.__docsConsentLoaded) return;
   window.__docsConsentLoaded = true;
@@ -39,7 +46,7 @@
   var CONSENT_MAX_AGE = 60 * 60 * 24 * 182 /* 6 months, as on kb2b.app */; // seconds
   var COOKIE_DOMAIN_RE = /(^|\.)kb2b\.app$/;
   var COOKIE_DOMAIN = ".kb2b.app";
-  var MIRROR_KEY = "kb2b_docs_analytics_consent";
+  var LEGACY_MIRROR_KEY = "kb2b_docs_analytics_consent"; // read by earlier versions of this file and of docs.json; removed when found
   var TOKEN = "phc_uRUshwsSPHLH9rVj2YFpWbzB39q4vairAAQsD8TNdgJd";
   var SEND_BEFORE_CHOICE = false; // false: nothing leaves before the visitor accepts
   var DEFAULT_LANG = "es";
@@ -55,7 +62,6 @@
 
   // ---- storage helpers (storage can throw when the browser blocks it) ----
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
 
   // ---- our consent cookie ----
@@ -237,23 +243,82 @@
   }
 
   // ---- Mintlify's own analytics follows the choice (see the header) ----
-  function syncMintlify() {
-    var want = consent === "accepted" && !privacySignal && cookieStuck;
-    var has = lsGet(MIRROR_KEY) === "accepted";
-    if (want && !has) lsSet(MIRROR_KEY, "accepted");
-    if (!want && has) {
-      lsDel(MIRROR_KEY);
-      clearAnalyticsStorage();
-      // Mintlify read the item when this page loaded: reload so that its analytics is off now. Wait until PostHog
-      // has had the chance to send the consent notice, and clear again right before leaving (Mintlify may have
-      // written its ids again in the meantime).
-      var waited = 0;
-      (function leave() {
-        var ph = window.posthog;
-        if (ph && !ph.__loaded && waited < 3000) { waited += 200; return setTimeout(leave, 200); }
-        setTimeout(function () { clearAnalyticsStorage(); location.reload(); }, 700);
-      })();
+  // What Mintlify's client looks for (the Osano consent manager interface, only the two parts it uses). It is defined
+  // here, at the start of this script, always: `analytics` is false until the visitor has accepted, and false again as
+  // soon as they withdraw (the page is still running Mintlify's analytics for a moment while the decline notice goes
+  // out, see syncMintlify). These sites use no Osano, so this is the only consent manager Mintlify can see.
+  var mintlifyOn = false; // what Mintlify has been told (its own analytics is running on this page when true)
+  var mintlifyListeners = [];
+  var leaveEpoch = 0; // changes when a pending leave is started or cancelled
+  var leaving = false;
+  function wantMintlify() { return consent === "accepted" && !privacySignal && cookieStuck; }
+  var cm = {
+    get analytics() { return wantMintlify(); },
+    addEventListener: function (type, fn) { if (type === "osano-cm-consent-saved" && typeof fn === "function") mintlifyListeners.push(fn); },
+    removeEventListener: function (type, fn) { mintlifyListeners = mintlifyListeners.filter(function (f) { return f !== fn; }); },
+  };
+  window.Osano = window.Osano || {};
+  window.Osano.cm = cm;
+  function tellMintlify(on) {
+    mintlifyOn = on;
+    mintlifyListeners.slice().forEach(function (fn) { try { fn({ ANALYTICS: on ? "ACCEPT" : "DENY" }); } catch (e) {} });
+  }
+  // Cancelling works until Mintlify has been told "DENY": it reloads the page by itself then.
+  function cancelLeave() {
+    leaveEpoch++;
+    leaving = false;
+    window.removeEventListener("pagehide", leavingPagehide);
+  }
+  // The choice can come back (accepted in another tab or on the main site) without this tab getting a focus or
+  // visibility event yet: check the cookie before any delayed clean-up, so that a fresh consented identity is kept.
+  function acceptedAgain() { return !privacySignal && cookieStuck && readConsent() === "accepted"; }
+  function leavingPagehide() { if (!acceptedAgain()) clearAnalyticsStorage(); }
+  function hasMintlifyIds() {
+    return ["localStorage", "sessionStorage"].some(function (name) {
+      try { return MINT_KEYS.some(function (k) { return window[name].getItem(k) !== null; }); } catch (e) { return false; }
+    });
+  }
+  // `waitForDecline`: this page has just sent (or is about to send) the "declined" notice through PostHog.
+  function syncMintlify(waitForDecline) {
+    // The item earlier versions used to hand the choice to Mintlify (see the header). If it is there and the visitor
+    // has not accepted, Mintlify's ids from that time may still be around: clear them.
+    var legacy = lsGet(LEGACY_MIRROR_KEY) !== null;
+    if (legacy) lsDel(LEGACY_MIRROR_KEY);
+    if (wantMintlify()) {
+      var wasLeaving = leaving;
+      if (wasLeaving) cancelLeave(); // accepted again before the pending leave ran
+      if (!mintlifyOn || wasLeaving) tellMintlify(true); // (also for a listener added while leaving)
+      return;
     }
+    // Not accepted and Mintlify not told: it runs nothing here, so anything of its ids is left over from a time when
+    // the visitor had accepted (an expired or deleted choice cookie, an earlier version of this file).
+    if (!mintlifyOn) { if (legacy || hasMintlifyIds()) clearAnalyticsStorage(); return; }
+    if (leaving) return;
+    // Mintlify's analytics is running on this page: stop it by reloading. Telling Mintlify makes it reload by itself, so
+    // that goes last: first wait until PostHog has had the chance to send the consent notice (only when this page
+    // sends one), and clear again right before leaving (Mintlify may have written its ids again in the meantime).
+    leaving = true;
+    var epoch = ++leaveEpoch;
+    clearAnalyticsStorage();
+    var waited = 0;
+    (function leave() {
+      if (epoch !== leaveEpoch) return;
+      var ph = window.posthog;
+      if (waitForDecline && ph && !ph.__loaded && waited < 3000) { waited += 200; return setTimeout(leave, 200); }
+      setTimeout(function () {
+        if (epoch !== leaveEpoch) return;
+        if (acceptedAgain()) { recheck(); if (epoch !== leaveEpoch) return; } // accepted elsewhere: that path cancels this leave and reloads
+        clearAnalyticsStorage();
+        window.addEventListener("pagehide", leavingPagehide);
+        tellMintlify(false);
+        setTimeout(function () {
+          if (epoch !== leaveEpoch) return;
+          if (acceptedAgain()) { recheck(); if (epoch !== leaveEpoch) return; }
+          clearAnalyticsStorage();
+          location.reload();
+        }, 300);
+      }, waitForDecline ? 700 : 0);
+    })();
   }
 
   if (privacySignal) {
@@ -404,7 +469,7 @@
     } else if (previous !== "rejected") {
       recordDecline("click", previous === "accepted");
       clearAnalyticsStorage();
-      syncMintlify();
+      syncMintlify(true);
     }
     hideBanner();
   }
@@ -420,8 +485,8 @@
     if (now === "accepted") {
       // Accepted elsewhere (another tab, the main site): the cookie there already has the consented identity. Reload
       // so that this page starts from it, instead of copying the in-memory pre-choice id over it. The reload also
-      // starts Mintlify's analytics.
-      syncMintlify();
+      // starts Mintlify's analytics (the new page tells it from its first moment).
+      cancelLeave();
       location.reload();
       return;
     }
