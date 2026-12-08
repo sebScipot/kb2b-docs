@@ -29,8 +29,8 @@
 // turns its own analytics (mintlify_anonymous_id in localStorage, mintlify_session_id in sessionStorage, the
 // docs.content.view events sent to /_mintlify/api/v1/e) on only when that localStorage item has that value.
 // We keep the item in step with the choice: written when the visitor has accepted (and no DNT/GPC), removed
-// otherwise. Mintlify reads it once per full page load, so after "Accept" its analytics starts with the next
-// full page load, and after a withdrawal we reload the page so that it stops at once.
+// otherwise. Mintlify reads the item again on each page change, so after "Accept" its analytics starts with the
+// next navigation or page load, and after a withdrawal we reload the page so that it stops at once.
 (function () {
   if (window.__docsConsentLoaded) return;
   window.__docsConsentLoaded = true;
@@ -65,12 +65,14 @@
     var m = document.cookie.match(new RegExp("(?:^|;\\s*)" + CONSENT_COOKIE + "=(accepted|rejected)(?:;|$)"));
     return m ? m[1] : null;
   }
+  var cookieStuck = true; // false when the browser refused our cookie: then the choice only lives in this page
   function writeConsent(value) {
     var h = location.hostname;
     var domain = COOKIE_DOMAIN_RE.test(h) ? "; Domain=" + COOKIE_DOMAIN : "";
     var secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie =
       CONSENT_COOKIE + "=" + value + "; Max-Age=" + CONSENT_MAX_AGE + "; Path=/; SameSite=Lax" + domain + secure;
+    cookieStuck = readConsent() === value;
   }
 
   // ---- storage written by PostHog and by Mintlify's own analytics, to clear it after a withdrawal ----
@@ -129,6 +131,9 @@
     if (!e) return e;
     var consentEvent = e.event === "cookie_consent_declined" || e.event === "cookie_consent_given";
     if (consentEvent) return e;
+    // Only pageviews (and the page-leave that goes with them) and the consent events may leave: no $exception,
+    // $web_vitals, heatmaps or autocapture, even if the project's remote config turns them on.
+    if (e.event !== "$pageview" && e.event !== "$pageleave") return null;
     if (stopped) return null;
     if (!SEND_BEFORE_CHOICE && consent !== "accepted") return null;
     return e;
@@ -191,10 +196,14 @@
       defaults: "2025-05-24",
       persistence: persistence,
       before_send: beforeSend,
-      // Web vitals, heatmaps, dead clicks, session recording and surveys can come from the project's remote config (shared project);
-      // switched off here so that nothing but pageviews and the consent events can leave.
+      // Web vitals, heatmaps, dead clicks, exceptions, session recording and surveys can come from the project's
+      // remote config (shared project); switched off here so that nothing but pageviews and the consent events leave.
       capture_performance: false,
       capture_heatmaps: false,
+      capture_exceptions: false,
+      // No feature flags are used. Without this PostHog asks /flags on init and after every reset(), and that
+      // request carries person properties ($initial_current_url...) that before_send never sees.
+      advanced_disable_flags: true,
       capture_dead_clicks: false,
       disable_session_recording: true,
       disable_surveys: true,
@@ -236,12 +245,22 @@
     if (!want && has) {
       lsDel(MIRROR_KEY);
       clearAnalyticsStorage();
-      // Mintlify read the item when this page loaded: reload so that its analytics is off now.
-      setTimeout(function () { location.reload(); }, 700);
+      // Mintlify read the item when this page loaded: reload so that its analytics is off now. Wait until PostHog
+      // has had the chance to send the consent notice, and clear again right before leaving (Mintlify may have
+      // written its ids again in the meantime).
+      var waited = 0;
+      (function leave() {
+        var ph = window.posthog;
+        if (ph && !ph.__loaded && waited < 3000) { waited += 200; return setTimeout(leave, 200); }
+        setTimeout(function () { clearAnalyticsStorage(); location.reload(); }, 700);
+      })();
     }
   }
 
   if (privacySignal) {
+    var hide = document.createElement("style");
+    hide.textContent = "a[href$='#cookie-preferences']{display:none!important}";
+    document.head.appendChild(hide);
     // Nothing is measured, nothing is sent. Remove whatever an earlier accepted choice left behind.
     clearAnalyticsStorage();
     syncMintlify();
@@ -298,6 +317,7 @@
     ".cc-current{display:block;margin-top:4px;font-size:12px;opacity:.75}" +
     ".cc-actions{display:flex;gap:10px;flex-wrap:wrap}" +
     ".cc-btn{font:inherit;font-family:inherit;font-size:14px;line-height:1.2;padding:10px 18px;min-height:44px;border:1px solid #d4d4d8;border-radius:6px;background:#ffffff;color:#18181b;cursor:pointer;min-width:120px}" +
+    ".cc-close{font:inherit;font-size:14px;min-height:44px;padding:0 8px;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}" +
     ".cc-btn:hover{background:#f4f4f5}" +
     ".cc-banner :focus-visible{outline:2px solid #3F8F62;outline-offset:2px}" +
     ".cc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
@@ -311,7 +331,7 @@
   var banner = null;
   var lastFocus = null;
 
-  function buildBanner(fromPrefs) {
+  function buildBanner(fromPrefs, keepFocus) {
     var t = TEXT[lang()];
     if (!banner) {
       var style = document.createElement("style");
@@ -322,7 +342,7 @@
       banner.className = "cc-banner";
       banner.setAttribute("role", "region");
       banner.setAttribute("aria-labelledby", "cc-title");
-      document.body.appendChild(banner);
+      document.body.insertBefore(banner, document.body.firstChild);
     }
     banner.setAttribute("lang", lang());
     var cur = fromPrefs ? t.current[consent || "none"] : "";
@@ -334,10 +354,11 @@
       '<div class="cc-actions">' +
       '<button type="button" class="cc-btn" data-cc-choice="accepted">' + t["accept"] + "</button>" +
       '<button type="button" class="cc-btn" data-cc-choice="rejected">' + t["reject"] + "</button>" +
+      (fromPrefs ? '<button type="button" class="cc-close" data-cc-close>' + t.close + "</button>" : "") +
       "</div></div>";
     banner.hidden = false;
     reserveSpace();
-    if (fromPrefs) {
+    if (fromPrefs && !keepFocus) {
       var first = banner.querySelector("button");
       if (first) first.focus();
     }
@@ -369,7 +390,12 @@
         // out with the new ids.
         if (previous !== "accepted") window.posthog.reset(true);
         window.posthog.set_config({ persistence: "localStorage+cookie" });
-      } else startPostHog("localStorage+cookie");
+      } else {
+        // Nothing was in memory (PostHog was not loaded before the choice), so there is nothing to unlink. If
+        // `ph_<token>_posthog` already exists on .kb2b.app (the visitor accepted before, e.g. on kb2b.app) it is kept
+        // on purpose: the shared cookie is how the site and its docs recognise the same browser.
+        startPostHog("localStorage+cookie");
+      }
       if (previous !== "accepted") {
         window.posthog.capture("cookie_consent_given");
         // Count the page where the visitor accepted, unless it was already counted before the choice.
@@ -387,21 +413,27 @@
   // The choice can change in another tab or on the main site (the cookie is shared): follow it, without
   // sending another consent event (the place where it was made already did).
   function recheck() {
-    if (privacySignal) return;
+    if (privacySignal || !cookieStuck) return;
     var now = readConsent();
     if (now === consent) return;
+    var previous = consent;
     consent = now;
     if (now === "accepted") {
       stopped = false;
-      if (started) window.posthog.set_config({ persistence: "localStorage+cookie" });
-      else startPostHog("localStorage+cookie");
+      if (started) {
+        // Same as choose(): a new identity first, so what was sent in memory before is not linked to the shared cookie.
+        window.posthog.reset(true);
+        window.posthog.set_config({ persistence: "localStorage+cookie" });
+      } else startPostHog("localStorage+cookie");
+      if (!(SEND_BEFORE_CHOICE && previous === null)) { lastPageviewPath = null; pageview(); }
     } else {
-      stopped = true;
+      stopped = now === "rejected";
       if (started) window.posthog.set_config({ persistence: "memory" });
       clearAnalyticsStorage();
     }
     syncMintlify();
-    if (banner && !banner.hidden) hideBanner();
+    if (now === null) buildBanner(false);
+    else if (banner && !banner.hidden) hideBanner();
   }
   window.addEventListener("focus", recheck);
   document.addEventListener("visibilitychange", recheck);
@@ -453,8 +485,10 @@
     window.addEventListener("mintlify:navigate", function () {
       pageview();
       decorateLinks();
-      if (banner && !banner.hidden) buildBanner(!!lastFocus);
+      // Only when the page language changed; rebuilding must not pull focus back to the first button.
+      if (banner && !banner.hidden && banner.getAttribute("lang") !== lang()) buildBanner(!!lastFocus, true);
     });
+    window.addEventListener("resize", reserveSpace);
     // The footer is rendered by React and can appear after this script runs: look again a few times.
     [500, 1500, 4000].forEach(function (ms) { setTimeout(decorateLinks, ms); });
     window.addEventListener("hashchange", function () {
