@@ -57,8 +57,6 @@
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
-  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
-  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
 
   // ---- our consent cookie ----
   function readConsent() {
@@ -239,7 +237,7 @@
 
   // ---- Mintlify's own analytics follows the choice (see the header) ----
   function syncMintlify() {
-    var want = consent === "accepted" && !privacySignal;
+    var want = consent === "accepted" && !privacySignal && cookieStuck;
     var has = lsGet(MIRROR_KEY) === "accepted";
     if (want && !has) lsSet(MIRROR_KEY, "accepted");
     if (!want && has) {
@@ -392,7 +390,7 @@
         window.posthog.set_config({ persistence: "localStorage+cookie" });
       } else {
         // Nothing was in memory (PostHog was not loaded before the choice), so there is nothing to unlink. If
-        // `ph_<token>_posthog` already exists on .kb2b.app (the visitor accepted before, e.g. on kb2b.app) it is kept
+        // `ph_<token>_posthog` already exists on .kb2b.app (set earlier by kb2b.app, or by an earlier acceptance) it is kept
         // on purpose: the shared cookie is how the site and its docs recognise the same browser.
         startPostHog("localStorage+cookie");
       }
@@ -419,18 +417,19 @@
     var previous = consent;
     consent = now;
     if (now === "accepted") {
-      stopped = false;
-      if (started) {
-        // Same as choose(): a new identity first, so what was sent in memory before is not linked to the shared cookie.
-        window.posthog.reset(true);
-        window.posthog.set_config({ persistence: "localStorage+cookie" });
-      } else startPostHog("localStorage+cookie");
-      if (!(SEND_BEFORE_CHOICE && previous === null)) { lastPageviewPath = null; pageview(); }
-    } else {
-      stopped = now === "rejected";
-      if (started) window.posthog.set_config({ persistence: "memory" });
-      clearAnalyticsStorage();
+      // Accepted elsewhere (another tab, the main site): the cookie there already has the consented identity. Reload
+      // so that this page starts from it, instead of copying the in-memory pre-choice id over it. The reload also
+      // starts Mintlify's analytics.
+      syncMintlify();
+      location.reload();
+      return;
     }
+    stopped = now === "rejected";
+    if (started) {
+      if (previous === "accepted") window.posthog.reset(true);
+      window.posthog.set_config({ persistence: "memory" });
+    }
+    clearAnalyticsStorage();
     syncMintlify();
     if (now === null) buildBanner(false);
     else if (banner && !banner.hidden) hideBanner();
