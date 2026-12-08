@@ -259,7 +259,9 @@
         "header": "Legal",
         "items": [
           { "label": "Política de grabación", "href": "https://docs.kb2b.app/es/legal/politica-de-grabacion" },
-          { "label": "Confianza y datos", "href": "https://docs.kb2b.app/es/legal/confianza-y-datos" }
+          { "label": "Confianza y datos", "href": "https://docs.kb2b.app/es/legal/confianza-y-datos" },
+          { "label": "Privacidad y cookies", "href": "https://kb2b.app/privacy" },
+          { "label": "Preferencias de cookies", "href": "#cookie-preferences" }
         ]
       }
     ]
@@ -271,9 +273,9 @@
     }
   },
   "integrations": {
-    "posthog": {
-      "apiKey": "phc_uRUshwsSPHLH9rVj2YFpWbzB39q4vairAAQsD8TNdgJd",
-      "apiHost": "https://eu.i.posthog.com"
+    "cookies": {
+      "key": "kb2b_docs_analytics_consent",
+      "value": "accepted"
     }
   },
   "redirects": []
