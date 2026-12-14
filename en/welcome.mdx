@@ -1,18 +1,22 @@
 ---
-title: "kb2b — the knowledge base that remembers"
+title: "KB2B: meetings and documents, with their sources"
 sidebarTitle: "Welcome"
-description: "Upload documents, capture meetings, chat with your accounts. kb2b builds account memory automatically and every answer ships with its source."
+description: "KB2B is a proof of concept built on SciPot. Upload documents, capture meetings on your Mac and ask in plain language. Answers cite where they come from and flag contradictions."
 mode: "wide"
 lang: "en"
 ---
 
-## Every account has a POT. Every POT has memory.
+## One knowledge space per account
 
-kb2b is a B2B knowledge base where each customer account lives as a **POT** (Knowledge Pot) — a specialized container holding every document, meeting transcript, and fact extracted automatically. You ask. kb2b answers with the source and its **POT Score** (the confidence metric, 0.0–1.0).
+KB2B keeps what your team knows about each account in one place: a **POT** (Knowledge Pot), the container that holds its documents, its meeting transcripts and the facts extracted from them. You ask in plain language and KB2B answers with citations to the sources and a **POT Score**, the certainty level of each fact, from 0.0 to 1.0.
 
-kb2b is built on top of [SciPot](https://docs.scipot.ai), the certified memory infrastructure for AI agents. SciPot provides the POTs and POT Scores; kb2b provides the use experience tuned for commercial teams.
+KB2B is a proof of concept built on [SciPot](https://docs.scipot.ai), the engine that extracts facts from documents with their source. SciPot provides the POTs and the POT Scores. KB2B is the experience on top, designed for teams that work by account and by meeting.
 
-**A concrete example:** you ask kb2b _"When does the contract with this account expire?"_. kb2b answers with the date, points you to the source document `framework-contract-2026.pdf` (section 3.2), shows you the POT Score for that fact is `0.92 — Verified` (validated by a Human Curator on your team), and reminds you of the last meeting recorded with the account — all in one response. Every teammate sees the same thing. No answer ships without its source.
+**An example with made-up data:** you ask KB2B _"When does the contract with this account expire?"_. KB2B answers with the date, points to the document `framework-contract-2026.pdf` (section 3.2), shows that the POT Score of that fact is `0.92 — Verified` (someone on your team confirmed it) and reminds you of the last meeting recorded with the account. Every member of the team sees the same.
+
+<Note>
+  KB2B is a proof of concept. It is still in development, and some pages of these docs are marked as in progress.
+</Note>
 
 ## Where do I start?
 
@@ -24,32 +28,32 @@ kb2b is built on top of [SciPot](https://docs.scipot.ai), the certified memory i
     Plans, billing, members, token limits. What an admin needs.
   </Card>
   <Card title="I want to capture meetings" icon="microphone" href="/en/desktop/download-and-install">
-    Install kb2b Desktop, pair it with your workspace, record without a bot joining the call.
+    Install the KB2B Mac app, pair it with your workspace and start the recording yourself with "Record".
   </Card>
 </CardGroup>
 
-## Three things kb2b does well
+## Three things KB2B does
 
 <CardGroup cols={3}>
-  <Card title="Account knowledge" icon="brain">
-    1 account = 1 POT. Documents, meetings, and interactions live in one container. Search and synthesis work inside that context.
+  <Card title="Knowledge by account" icon="brain">
+    1 account = 1 POT. Documents, meetings and interactions live in one container. Search and synthesis work inside that context.
   </Card>
-  <Card title="Every answer with a source" icon="link">
-    No source-less answers. POT Score `0.92 VERIFIED` or `0.45 INFERRED` — you see confidence before you decide.
+  <Card title="Sources and certainty" icon="link">
+    Answers cite the documents and meetings they come from, and each fact shows its POT Score, for example `0.92 VERIFIED` or `0.45 INFERRED`, so you see how far to rely on it before you decide.
   </Card>
   <Card title="Local meeting capture" icon="audio-description">
-    kb2b Desktop captures system audio without injecting a bot into the call. Granola-style. Transcripts ingest into the POT automatically.
+    The KB2B Mac app captures system audio on your own computer, and you start the recording yourself with "Record". When the meeting ends, the transcript goes into the POT.
   </Card>
 </CardGroup>
 
-## What kb2b is not
+## What KB2B is not
 
 - **Not a generic chatbot.** It does not live on the open internet. It lives inside your accounts and your documents.
-- **Not just another meeting recorder.** The recording is local, bot-free, and the transcripts feed the account's memory.
-- **Not a CRM.** It does not replace Salesforce or HubSpot. It coexists — kb2b is the narrative brain, the CRM is the structure.
+- **Not just a meeting recorder.** A recorder gives you the notes from one meeting. KB2B puts together what was said in all of them and flags when two sources contradict each other.
+- **Not a CRM.** It does not replace Salesforce or HubSpot. It sits next to it: the CRM holds the structure, KB2B holds the context and the reasons.
 
 ## If you need help
 
 <Note>
-  Something off on these pages? Email [feedback@kb2b.app](mailto:feedback@kb2b.app). The documentation is a feedback instrument — your problems with the docs tell us where the product can improve.
+  Something off on these pages? Email [feedback@kb2b.app](mailto:feedback@kb2b.app). Your doubts with the docs tell us where the product can improve.
 </Note>

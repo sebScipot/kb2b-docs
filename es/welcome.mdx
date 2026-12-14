@@ -1,55 +1,59 @@
 ---
-title: "kb2b — la base de conocimiento que recuerda"
+title: "KB2B: reuniones y documentos, con su fuente"
 sidebarTitle: "Bienvenido"
-description: "Sube documentos, captura reuniones, habla con tus cuentas. kb2b construye memoria de cuenta automáticamente y cada respuesta lleva su fuente."
+description: "KB2B es una prueba de concepto construida sobre SciPot. Sube documentos, captura reuniones en tu Mac y pregunta con tus palabras. Las respuestas citan de dónde salen y señalan contradicciones."
 mode: "wide"
 lang: "es"
 ---
 
-## Cada cuenta tiene su POT. Cada POT tiene memoria.
+## Un espacio de conocimiento por cuenta
 
-kb2b es una base de conocimiento empresarial donde cada cuenta de cliente vive como un **POT** (Knowledge Pot) — un contenedor especializado con todos los documentos, transcripciones de reuniones y hechos extraídos automáticamente. Tú haces preguntas. kb2b responde con la fuente y su **POT Score** (la métrica de confianza, 0.0–1.0).
+KB2B guarda en un mismo sitio lo que tu equipo sabe de cada cuenta: un **POT** (Knowledge Pot), el contenedor con sus documentos, las transcripciones de sus reuniones y los hechos extraídos de ellos. Preguntas con tus palabras y KB2B responde con citas a las fuentes y un **POT Score**, el grado de certeza de cada hecho, de 0.0 a 1.0.
 
-kb2b está construido sobre [SciPot](https://docs.scipot.ai), la infraestructura de memoria certificada para agentes de IA. SciPot aporta los POTs y los POT Scores; kb2b aporta la experiencia de uso pensada para equipos comerciales.
+KB2B es una prueba de concepto construida sobre [SciPot](https://docs.scipot.ai), el motor que extrae hechos de los documentos con su fuente. SciPot aporta los POTs y los POT Scores. KB2B es la experiencia encima, pensada para equipos que trabajan por cuenta y por reunión.
 
-**Un ejemplo concreto:** preguntas a kb2b _"¿Cuándo expira el contrato con esta cuenta?"_. kb2b responde con la fecha, te indica que viene del documento `contrato-marco-2026.pdf` (sección 3.2), te muestra que el POT Score de ese hecho es `0.92 — Verified` (validado por un Human Curator de tu equipo), y te recuerda la última reunión registrada con la cuenta — todo en una sola respuesta. Cualquier miembro del equipo ve lo mismo. Ninguna respuesta llega sin su fuente.
+**Un ejemplo con datos inventados:** preguntas a KB2B _"¿Cuándo expira el contrato con esta cuenta?"_. KB2B responde con la fecha, te indica que viene del documento `contrato-marco-2026.pdf` (sección 3.2), te muestra que el POT Score de ese hecho es `0.92 — Verified` (lo confirmó alguien de tu equipo) y te recuerda la última reunión registrada con la cuenta. Todos los miembros del equipo ven lo mismo.
+
+<Note>
+  KB2B es una prueba de concepto. Sigue en desarrollo y algunas páginas de esta documentación están marcadas como en curso.
+</Note>
 
 ## ¿Por dónde empiezo?
 
 <CardGroup cols={3}>
-  <Card title="Acabo de entrar a kb2b" icon="rocket" href="/es/empezar/primera-conversacion">
+  <Card title="Acabo de entrar a KB2B" icon="rocket" href="/es/empezar/primera-conversacion">
     Tu primera conversación con un POT en menos de 3 minutos. Sin documentos cargados todavía.
   </Card>
   <Card title="Voy a configurar el equipo" icon="users-cog" href="/es/admin/planes-y-precios">
     Planes, facturación, miembros, límites de tokens. Lo que un admin necesita.
   </Card>
   <Card title="Quiero capturar reuniones" icon="microphone" href="/es/escritorio/descargar-e-instalar">
-    Instala kb2b Desktop, vincúlalo con tu workspace, graba sin que un bot se una a la llamada.
+    Instala la app de KB2B para Mac, vincúlala con tu workspace y empieza a grabar tú con «Grabar».
   </Card>
 </CardGroup>
 
-## Tres cosas que kb2b hace bien
+## Tres cosas que hace KB2B
 
 <CardGroup cols={3}>
-  <Card title="Conocimiento de cuenta" icon="brain">
-    1 cuenta = 1 POT. Documentos, reuniones e interacciones quedan en el mismo contenedor. Búsqueda y síntesis funcionan dentro de ese contexto.
+  <Card title="Conocimiento por cuenta" icon="brain">
+    1 cuenta = 1 POT. Documentos, reuniones e interacciones quedan en el mismo contenedor. La búsqueda y la síntesis funcionan dentro de ese contexto.
   </Card>
-  <Card title="Cada respuesta con fuente" icon="link">
-    No hay respuestas sin fuente. POT Score `0.92 VERIFICADO` o `0.45 INFERIDO` — ves la confianza antes de decidir.
+  <Card title="Fuentes y certeza" icon="link">
+    Las respuestas citan los documentos y las reuniones de donde salen, y cada hecho muestra su POT Score, por ejemplo `0.92 VERIFICADO` o `0.45 INFERIDO`, para que veas cuánto puedes apoyarte en él antes de decidir.
   </Card>
-  <Card title="Captura de reuniones local" icon="audio-description">
-    kb2b Desktop graba audio del sistema sin meter un bot a la llamada. Estilo Granola. Transcripciones se ingestan en el POT automáticamente.
+  <Card title="Captura local de reuniones" icon="audio-description">
+    La app de KB2B para Mac graba el audio del sistema en tu propio ordenador, y la grabación la inicias tú con «Grabar». Al terminar la reunión, la transcripción pasa al POT.
   </Card>
 </CardGroup>
 
-## ¿Qué no es kb2b?
+## Lo que KB2B no es
 
-- **No es un chatbot genérico.** No vive en internet abierto. Vive dentro de tus cuentas y documentos.
-- **No es un grabador de reuniones más.** La grabación es local, sin bot, y las transcripciones alimentan la memoria de cuenta.
-- **No es CRM.** No reemplaza Salesforce o HubSpot. Convive — kb2b es el cerebro narrativo, el CRM es la estructura.
+- **No es un chatbot genérico.** No vive en internet abierto. Vive dentro de tus cuentas y tus documentos.
+- **No es solo un grabador de reuniones.** Un grabador te da las notas de una reunión. KB2B reúne lo que se dijo en todas y señala cuándo dos fuentes se contradicen.
+- **No es un CRM.** No reemplaza Salesforce ni HubSpot. Convive con él: el CRM guarda la estructura y KB2B guarda el contexto y los porqués.
 
 ## Si necesitas ayuda
 
 <Note>
-  ¿Algo no cuadra en estas páginas? Escríbenos a [feedback@kb2b.app](mailto:feedback@kb2b.app). La documentación es un instrumento de feedback — tus problemas con la docs nos dicen dónde el producto puede mejorar.
+  ¿Algo no cuadra en estas páginas? Escríbenos a [feedback@kb2b.app](mailto:feedback@kb2b.app). Tus dudas con la documentación nos dicen dónde puede mejorar el producto.
 </Note>

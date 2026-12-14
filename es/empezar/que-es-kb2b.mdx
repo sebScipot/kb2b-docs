@@ -1,13 +1,13 @@
 ---
 title: "¿Qué es kb2b?"
 sidebarTitle: "¿Qué es kb2b?"
-description: "Base de conocimiento empresarial donde cada cuenta vive como un POT. Hablas con ella; te responde con la fuente y un POT Score que dice cuánto puedes confiar en cada hecho."
+description: "Una prueba de concepto construida sobre SciPot. Cada cuenta vive como un POT, preguntas con tus palabras y las respuestas citan sus fuentes y muestran un grado de certeza por hecho."
 lang: "es"
 ---
 
-kb2b es una base de conocimiento empresarial donde **cada cuenta de cliente vive como un POT** (Knowledge Pot) — un contenedor especializado con todos los documentos, transcripciones de reuniones y hechos extraídos que tu equipo ha acumulado sobre esa cuenta. Tú haces preguntas, kb2b responde con la fuente y un **POT Score** (la métrica de confianza entre `0.00` y `1.00`) junto a cada afirmación.
+KB2B guarda lo que tu equipo sabe de cada cuenta como un **POT** (Knowledge Pot): un contenedor con los documentos, las transcripciones de reuniones y los hechos extraídos que tu equipo ha acumulado sobre esa cuenta. Tú preguntas y KB2B responde con citas a las fuentes y un **POT Score** (el grado de certeza de cada hecho, entre `0.00` y `1.00`).
 
-kb2b está construido sobre [SciPot](https://docs.scipot.ai), la infraestructura de memoria certificada para agentes de IA. SciPot aporta los POTs, los POT Scores y el grafo de conocimiento; kb2b aporta la experiencia de uso pensada para equipos comerciales que viven en cuentas y reuniones.
+KB2B es una prueba de concepto construida sobre [SciPot](https://docs.scipot.ai), el motor que extrae hechos de los documentos con su fuente. SciPot aporta los POTs, los POT Scores y el grafo de conocimiento. KB2B es la experiencia encima, pensada para equipos que viven en cuentas y reuniones.
 
 ## Un ejemplo concreto
 
@@ -15,7 +15,7 @@ Le preguntas a kb2b:
 
 > _¿Cuándo expira el contrato con esta cuenta?_
 
-kb2b te responde con la fecha, **te muestra que el dato viene del documento `contrato-marco-2026.pdf` (sección 3.2)**, te indica que ese hecho tiene POT Score `0.92 — Verified` (validado por un Human Curator de tu equipo), y te apunta a la última reunión registrada con la cuenta — todo en una sola respuesta. Cualquier miembro del equipo ve exactamente lo mismo. Ninguna respuesta llega sin su fuente.
+kb2b te responde con la fecha, **te muestra que el dato viene del documento `contrato-marco-2026.pdf` (sección 3.2)**, te indica que ese hecho tiene POT Score `0.92 — Verified` (confirmado por alguien de tu equipo) y te apunta a la última reunión registrada con la cuenta, todo en una sola respuesta. Cualquier miembro del equipo ve exactamente lo mismo. Los datos de este ejemplo están inventados.
 
 ## Las tres formas de meter conocimiento al POT
 
@@ -26,7 +26,7 @@ Un POT vacío no es útil. kb2b te da tres maneras complementarias de alimentarl
     Sube PDF, Word, Excel, PowerPoint, Markdown, HTML, texto, CSV, JSON, XML, YAML. Cada archivo se parsea, se trocea y se extraen facts atómicos.
   </Card>
   <Card title="Reuniones" icon="microphone" href="/es/escritorio/grabar-reunion">
-    kb2b Desktop graba audio del sistema sin meter un bot a la llamada. Las transcripciones se ingestan al POT con citas al minuto exacto del meeting.
+    kb2b Desktop graba el audio del sistema en tu propio ordenador; la grabación la inicias tú. Las transcripciones se ingestan al POT. Cada cita lleva al hecho y, desde el hecho, a su fuente.
   </Card>
   <Card title="Modo curador" icon="sparkles" href="/es/usuario/conocimiento-y-confianza">
     Escribes un hecho en lenguaje natural en `/dashboard/conocimiento` y kb2b lo refina con IA antes de guardarlo. Para conocimiento que vive en tu cabeza.
@@ -70,16 +70,16 @@ En el chat verás el POT Score junto a cada cita, con borde de color (verde ≥ 
 ## Lo que kb2b NO es
 
 - **No es un chatbot genérico.** kb2b no vive en internet abierto. Vive dentro de tus cuentas y de los documentos que has cargado. Si le preguntas algo fuera de scope, te dice que no tiene material para responder en vez de inventar.
-- **No es un grabador de reuniones más.** La captura es local desde kb2b Desktop, sin meter un bot en la llamada. La novedad no es la grabación; es que la transcripción alimenta la memoria de cuenta automáticamente.
+- **No es un grabador de reuniones más.** La captura es local desde kb2b Desktop, y la grabación la inicias tú. Lo importante no es la grabación; es que la transcripción alimenta el conocimiento de la cuenta.
 - **No es un CRM.** No reemplaza Salesforce, HubSpot o Pipedrive. Convive. El CRM es la estructura formal (cuentas, etapas, montos). kb2b es el cerebro narrativo — el contexto, las decisiones, los porqués.
 - **No es un buscador de documentos.** Buscar dentro de PDFs ya lo hace Notion, Drive, OneDrive. La diferencia: kb2b extrae facts del documento, los conecta entre sí, los puntúa por confianza y te deja preguntarles en lenguaje natural.
 
-## ¿Quién usa kb2b?
+## ¿Para quién es?
 
 - **Equipos comerciales** que necesitan llegar a una reunión con todo el contexto de la cuenta (último contrato, reuniones anteriores, decisiones tomadas).
-- **Equipos de Customer Success** que rotan responsables y no pueden perder memoria institucional cuando alguien deja la cuenta.
-- **Equipos pequeños de consultoría** donde el conocimiento de cliente vive en cabezas y emails sueltos — necesitan un cerebro compartido.
-- **Roles tipo Chief of Staff** que necesitan responder rápido a preguntas del CEO/CCO con fuente verificable.
+- **Equipos que pasan cuentas de una persona a otra** y no pueden perder lo que sabía quien las llevaba.
+- **Equipos pequeños de consultoría** donde lo que se sabe de cada cuenta vive en cabezas y correos sueltos, y necesitan un sitio compartido.
+- **Roles tipo Chief of Staff** que necesitan responder rápido con una fuente que puedan abrir.
 
 ## Lo que viene después
 

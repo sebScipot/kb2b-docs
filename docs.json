@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "kb2b",
-  "description": "Documentación de kb2b — base de conocimiento empresarial con memoria de cuenta.",
+  "name": "KB2B",
+  "description": "Documentación de KB2B, una prueba de concepto construida sobre SciPot que reúne reuniones y documentos con su fuente.",
   "colors": {
     "primary": "#3F8F62",
     "light": "#5BAC7E",
@@ -231,7 +231,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Abrir kb2b",
+      "label": "Abrir KB2B",
       "href": "https://kb2b.app"
     }
   },
@@ -244,8 +244,8 @@
       {
         "header": "Producto",
         "items": [
-          { "label": "kb2b", "href": "https://kb2b.app" },
-          { "label": "Precios", "href": "https://kb2b.app/?lang=es#talk" }
+          { "label": "KB2B", "href": "https://kb2b.app" },
+          { "label": "Hablemos", "href": "https://kb2b.app/?lang=es#talk" }
         ]
       },
       {
@@ -268,7 +268,7 @@
   },
   "seo": {
     "metatags": {
-      "og:site_name": "kb2b docs",
+      "og:site_name": "KB2B docs",
       "og:image": "/images/og-default.png"
     }
   },
