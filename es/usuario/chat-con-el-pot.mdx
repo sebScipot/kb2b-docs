@@ -5,7 +5,7 @@ description: "Cómo conversar con tu POT, qué significa cada elemento de una re
 lang: "es"
 ---
 
-El chat es la forma principal de **consumir** lo que vive en el POT. Tú preguntas en lenguaje natural; kb2b retoma los facts relevantes del POT, los sintetiza con Claude y te devuelve una respuesta con citas verificables y POT Scores visibles.
+El chat es la forma principal de **consumir** lo que vive en el POT. Tú preguntas en lenguaje natural; KB2B retoma los facts relevantes del POT, los sintetiza con Claude y te devuelve una respuesta con citas verificables y POT Scores visibles.
 
 ## Cómo arrancar una conversación
 
@@ -43,7 +43,7 @@ Dentro del popover, **"Inspect in graph"** abre un modal más profundo donde pue
 
 ## La UX de streaming
 
-Mientras kb2b prepara y sintetiza la respuesta, ves dos indicadores:
+Mientras KB2B prepara y sintetiza la respuesta, ves dos indicadores:
 
 - **Thinking** (tres puntos pulsando con _"Thinking..."_) — el sistema está clasificando la pregunta y decidiendo la estrategia de recuperación.
 - **Reading X** (tres puntos + nombre del documento o fact) — el sistema está leyendo contexto adicional para enriquecer la respuesta.
@@ -52,17 +52,17 @@ Cuando empieza a llegar texto, los indicadores desaparecen y el contenido se ren
 
 ## Qué tipo de preguntas funcionan mejor
 
-**Preguntas específicas con anchor temporal o de fuente.** _"¿Cuándo expira el contrato con Acme?"_, _"¿Qué dijo Laura en la última reunión sobre pricing?"_, _"¿Qué políticas internas tenemos sobre descuentos por volumen?"_. Estas son las que kb2b contesta mejor porque puede anclar la respuesta a facts concretos.
+**Preguntas específicas con anchor temporal o de fuente.** _"¿Cuándo expira el contrato con Acme?"_, _"¿Qué dijo Laura en la última reunión sobre pricing?"_, _"¿Qué políticas internas tenemos sobre descuentos por volumen?"_. Estas son las que KB2B contesta mejor porque puede anclar la respuesta a facts concretos.
 
-**Preguntas comparativas dentro del scope del POT.** _"¿Cómo se diferencia esta cuenta de las otras tres más estratégicas?"_ funciona si el POT tiene material sobre las cuatro cuentas; si no, kb2b te dice que faltan datos.
+**Preguntas comparativas dentro del scope del POT.** _"¿Cómo se diferencia esta cuenta de las otras tres más estratégicas?"_ funciona si el POT tiene material sobre las cuatro cuentas; si no, KB2B te dice que faltan datos.
 
-**Preguntas sobre lo que el POT NO sabe.** _"¿Qué información clave nos falta para cerrar esta cuenta?"_ — kb2b puede listar los gaps. Útil antes de una reunión de revisión.
+**Preguntas sobre lo que el POT NO sabe.** _"¿Qué información clave nos falta para cerrar esta cuenta?"_ — KB2B puede listar los gaps. Útil antes de una reunión de revisión.
 
 ## Qué tipo de preguntas funcionan mal
 
-- **Especulación o creatividad.** _"Inventa un email de seguimiento"_ no es para qué está hecho el chat. Para eso usa un LLM general. kb2b está sesgado hacia _"qué sabes y de dónde"_, no hacia _"qué se te ocurre"_.
+- **Especulación o creatividad.** _"Inventa un email de seguimiento"_ no es para qué está hecho el chat. Para eso usa un LLM general. KB2B está sesgado hacia _"qué sabes y de dónde"_, no hacia _"qué se te ocurre"_.
 - **Preguntas fuera del dominio del POT.** Si el POT es sobre la cuenta Acme y preguntas sobre tu liquidez del mes, te va a decir que está fuera de scope (asumiendo que el `scope_exclusion` está bien definido en la [Constitución del POT](/es/admin/constitucion-del-pot)).
-- **Preguntas factuales sobre el mundo en general.** _"¿Cuál es la capital de Chile?"_ — kb2b no responde porque no tiene un fact que diga "Santiago" en el POT. Para descubrimiento con contexto web, usa [Scout](/es/usuario/scout-agente-ia).
+- **Preguntas factuales sobre el mundo en general.** _"¿Cuál es la capital de Chile?"_ — KB2B no responde porque no tiene un fact que diga "Santiago" en el POT. Para descubrimiento con contexto web, usa [Scout](/es/usuario/scout-agente-ia).
 
 ## Las respuestas se quedan
 
@@ -78,7 +78,7 @@ Si una respuesta sintetizada te parece tan buena que quieres _promoverla_ a un f
 
 ## Si la respuesta tiene contradicciones
 
-A veces verás que kb2b te dice algo como _"el contrato expira el 30/06/2026 según el documento X, pero la última reunión registra una negociación que mueve la fecha a 31/12/2026"_. Eso es una **contradicción detectada** y aparece marcada en el banner superior de Knowledge. Resuélvela desde [Contradicciones y resolución](/es/usuario/contradicciones-y-resolucion) — el POT Score promedio del POT sube cuando bajas el número de contradicciones pendientes.
+A veces verás que KB2B te dice algo como _"el contrato expira el 30/06/2026 según el documento X, pero la última reunión registra una negociación que mueve la fecha a 31/12/2026"_. Eso es una **contradicción detectada** y aparece marcada en el banner superior de Knowledge. Resuélvela desde [Contradicciones y resolución](/es/usuario/contradicciones-y-resolucion) — el POT Score promedio del POT sube cuando bajas el número de contradicciones pendientes.
 
 <Note>
   Tu plan incluye un cupo mensual de tokens. El chat consume tokens según el tamaño del POT, la complejidad de la pregunta y el tamaño de la respuesta. Si te acercas al cupo, te avisamos al 95% y bloqueamos al 110% para evitar sorpresas. Revisa [Límites de tokens](/es/admin/limites-de-tokens) para los detalles.

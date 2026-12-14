@@ -9,7 +9,7 @@ Subir documentos es la forma más directa de poblar un POT con conocimiento que 
 
 ## Formatos soportados
 
-kb2b acepta hoy los siguientes formatos directamente desde la pantalla de Documentos:
+KB2B acepta hoy los siguientes formatos directamente desde la pantalla de Documentos:
 
 | Extensión | Tipo |
 |---|---|
@@ -37,7 +37,7 @@ Si excedes el límite, recibes un error HTTP `413 Payload Too Large`. La soluci�
 
 1. Navega a **Documentos** en la barra lateral (`/dashboard/documents`).
 2. Arrastra el archivo al área de drop, o usa el selector de archivos.
-3. kb2b empieza la ingestión inmediatamente — verás el documento en la lista con estado `pending` o `processing`.
+3. KB2B empieza la ingestión inmediatamente — verás el documento en la lista con estado `pending` o `processing`.
 4. Cuando el proceso termina (segundos para textos cortos, hasta varios minutos para PDFs grandes), el estado pasa a `completed` y aparece el número de facts extraídos.
 
 ## Qué pasa por debajo
@@ -49,14 +49,14 @@ Cada documento atraviesa cuatro fases:
 3. **Extract** — Claude lee cada chunk y extrae facts atómicos con su POT Score inicial, keywords y posibles relaciones con otros facts ya en el POT.
 4. **Insert** — los facts entran al grafo del POT. Si un fact nuevo contradice uno existente, se levanta una contradicción para el equipo en [Contradicciones y resolución](/es/usuario/contradicciones-y-resolucion).
 
-Toda esta cadena la corre [SciPot](https://docs.scipot.ai) por debajo — kb2b te da la UI y la persistencia, SciPot extrae y puntúa.
+Toda esta cadena la corre [SciPot](https://docs.scipot.ai) por debajo — KB2B te da la UI y la persistencia, SciPot extrae y puntúa.
 
 ## Provenance — la trazabilidad completa
 
 Cada fact extraído mantiene un enlace al **chunk específico del documento** del que se sacó. Eso quiere decir:
 
 - En el chat, cuando un fact aparece como cita, puedes seguir la trazabilidad hasta el texto exacto del documento.
-- Si actualizas el documento y vuelves a ingestarlo, kb2b detecta los facts que cambian, los que se preservan y los que quedan obsoletos.
+- Si actualizas el documento y vuelves a ingestarlo, KB2B detecta los facts que cambian, los que se preservan y los que quedan obsoletos.
 - En auditorías o discusiones con el equipo, _"de dónde sale esto"_ siempre tiene respuesta.
 
 ## Tags y proyectos
@@ -92,11 +92,11 @@ Tres signos de salud después de una subida:
 - **Empieza pequeño.** Sube 2-3 documentos representativos antes de hacer un dump masivo. Mira los facts extraídos. Confirma que el POT está aprendiendo lo que esperas que aprenda.
 - **Tag al subir, no después.** El tag inicial es 10x más fácil que retaggear más adelante.
 - **Documentos autoritativos primero.** Contratos firmados, specs oficiales, políticas internas finales — material que merece POT Score alto. Después el material informal (notas, drafts).
-- **Si tienes mucho material similar, considera consolidarlo** en un único documento bien estructurado antes de subir. Es mejor que kb2b parsee un PDF coherente que 30 archivos sueltos del mismo tema.
+- **Si tienes mucho material similar, considera consolidarlo** en un único documento bien estructurado antes de subir. Es mejor que KB2B parsee un PDF coherente que 30 archivos sueltos del mismo tema.
 
 ## Paso siguiente opcional — Notas del autor
 
-Antes de extraer un documento puedes adjuntar [notas del autor](/es/usuario/notas-del-autor): texto corto que guía cómo kb2b interpreta el contenido al extraer facts, sin convertirse en un fact. Útil cuando el documento es marketing de un tercero, un draft sin firmar, o un export de un sistema externo cuyo branding no es tuyo. Aparecen como chips ámbar bajo cada fact extraído.
+Antes de extraer un documento puedes adjuntar [notas del autor](/es/usuario/notas-del-autor): texto corto que guía cómo KB2B interpreta el contenido al extraer facts, sin convertirse en un fact. Útil cuando el documento es marketing de un tercero, un draft sin firmar, o un export de un sistema externo cuyo branding no es tuyo. Aparecen como chips ámbar bajo cada fact extraído.
 
 <Note>
   El contenido procesado por SciPot durante la ingestión se envía a proveedores de LLM (Claude). Esos datos se procesan en memoria y no se retienen para entrenamiento de modelos, según los acuerdos con los proveedores. Ver [Confianza y datos](/es/legal/confianza-y-datos) para el detalle.

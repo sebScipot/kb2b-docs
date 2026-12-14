@@ -5,7 +5,7 @@ description: "How to converse with your POT, what each element of a reply means,
 lang: "en"
 ---
 
-Chat is the main way to **consume** what lives in the POT. You ask in natural language; kb2b pulls the relevant facts from the POT, synthesizes them with Claude and returns a reply with verifiable citations and visible POT Scores.
+Chat is the main way to **consume** what lives in the POT. You ask in natural language; KB2B pulls the relevant facts from the POT, synthesizes them with Claude and returns a reply with verifiable citations and visible POT Scores.
 
 ## How to start a conversation
 
@@ -43,7 +43,7 @@ Inside the popover, **"Inspect in graph"** opens a deeper modal where you can na
 
 ## The streaming UX
 
-While kb2b prepares and synthesizes the reply, you see two indicators:
+While KB2B prepares and synthesizes the reply, you see two indicators:
 
 - **Thinking** (three pulsing dots with _"Thinking..."_) — the system is classifying the question and deciding the retrieval strategy.
 - **Reading X** (three dots + document or fact name) — the system is reading extra context to enrich the reply.
@@ -52,17 +52,17 @@ When the text starts arriving, the indicators disappear and the content renders 
 
 ## Which questions work best
 
-**Specific questions with a temporal or source anchor.** _"When does Acme's contract expire?"_, _"What did Laura say in the last meeting about pricing?"_, _"What internal policies do we have about volume discounts?"_. These are the ones kb2b answers best because it can anchor the reply to concrete facts.
+**Specific questions with a temporal or source anchor.** _"When does Acme's contract expire?"_, _"What did Laura say in the last meeting about pricing?"_, _"What internal policies do we have about volume discounts?"_. These are the ones KB2B answers best because it can anchor the reply to concrete facts.
 
-**Comparative questions inside the POT's scope.** _"How does this account differ from the other three most strategic ones?"_ works if the POT has material on all four; if not, kb2b tells you data is missing.
+**Comparative questions inside the POT's scope.** _"How does this account differ from the other three most strategic ones?"_ works if the POT has material on all four; if not, KB2B tells you data is missing.
 
-**Questions about what the POT does NOT know.** _"What key information are we missing to close this account?"_ — kb2b can list the gaps. Useful before a review meeting.
+**Questions about what the POT does NOT know.** _"What key information are we missing to close this account?"_ — KB2B can list the gaps. Useful before a review meeting.
 
 ## Which questions work poorly
 
-- **Speculation or creativity.** _"Draft a follow-up email"_ is not what chat is for. Use a general-purpose LLM for that. kb2b leans toward _"what do you know and where from"_, not _"what can you come up with"_.
+- **Speculation or creativity.** _"Draft a follow-up email"_ is not what chat is for. Use a general-purpose LLM for that. KB2B leans toward _"what do you know and where from"_, not _"what can you come up with"_.
 - **Questions outside the POT's domain.** If the POT is about the Acme account and you ask about your monthly cash flow, it'll tell you it's out of scope (assuming `scope_exclusion` is well-defined in the POT's [Constitution](/en/admin/pot-constitution)).
-- **General-world factual questions.** _"What's the capital of Chile?"_ — kb2b doesn't answer because no fact in the POT says "Santiago". For discovery with web context, use [Scout](/en/user/scout-ai-agent).
+- **General-world factual questions.** _"What's the capital of Chile?"_ — KB2B doesn't answer because no fact in the POT says "Santiago". For discovery with web context, use [Scout](/en/user/scout-ai-agent).
 
 ## Replies stick around
 
@@ -78,7 +78,7 @@ If a synthesized reply feels so good you want to _promote_ it to a POT fact (wit
 
 ## When a reply has contradictions
 
-Sometimes you'll see kb2b say something like _"the contract expires on 2026-06-30 according to document X, but the last meeting records a negotiation moving the date to 2026-12-31"_. That's a **detected contradiction** and appears flagged in the Knowledge top banner. Resolve it from [Contradictions and resolution](/en/user/contradictions-and-resolution) — the POT's average POT Score rises as you lower the pending-contradictions count.
+Sometimes you'll see KB2B say something like _"the contract expires on 2026-06-30 according to document X, but the last meeting records a negotiation moving the date to 2026-12-31"_. That's a **detected contradiction** and appears flagged in the Knowledge top banner. Resolve it from [Contradictions and resolution](/en/user/contradictions-and-resolution) — the POT's average POT Score rises as you lower the pending-contradictions count.
 
 <Note>
   Your plan includes a monthly token quota. Chat consumes tokens based on POT size, question complexity and reply length. If you approach the quota we warn you at 95% and hard-block at 110% to avoid surprises. See [Token limits](/en/admin/token-limits) for details.

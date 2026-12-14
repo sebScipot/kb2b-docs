@@ -1,11 +1,11 @@
 ---
 title: "Author notes"
 sidebarTitle: "Author notes"
-description: "Text you attach to a document so kb2b reads it better — without turning into a fact. Useful to mark scope, framing, or special rules before extracting."
+description: "Text you attach to a document so KB2B reads it better — without turning into a fact. Useful to mark scope, framing, or special rules before extracting."
 lang: "en"
 ---
 
-An **author note** is a short text you attach to a document to guide how kb2b reads its content when extracting facts. The note **doesn't become a fact** and doesn't appear in the POT's graph — it lives pinned to the document and only influences the next extraction.
+An **author note** is a short text you attach to a document to guide how KB2B reads its content when extracting facts. The note **doesn't become a fact** and doesn't appear in the POT's graph — it lives pinned to the document and only influences the next extraction.
 
 It's the tool for things the LLM can't infer on its own: that the document is internal, that it's third-party marketing, that a section is a legal annex and not a team statement. Before, this was a compromise — you hid the context inside the document and polluted the facts. Now it lives separately.
 
@@ -37,7 +37,7 @@ Every note is optional. A document with no notes extracts normally, the same as 
 
 ## Automatic suggestions
 
-When you upload a document, kb2b reads it with a fast model (Claude Haiku) and proposes draft notes if it detects useful signals — for example, that the file is JSON with an external `$schema`, or that the text has a clearly promotional tone.
+When you upload a document, KB2B reads it with a fast model (Claude Haiku) and proposes draft notes if it detects useful signals — for example, that the file is JSON with an external `$schema`, or that the text has a clearly promotional tone.
 
 Suggestions appear as cards in an amber panel headed **Suggestions for extraction**:
 
@@ -81,5 +81,5 @@ If you need to pass much more context, the right material is probably to **uploa
 - **If a note changes, start it over.** Delete the old chip, create a new one, re-extract. Cleaner than mutating.
 
 <Note>
-  Author notes are a feature of [SciPot](https://docs.scipot.ai/trust-mechanics/context-attachments), the extraction engine behind kb2b. If you're curious about the internal mechanics — how they're injected into the prompt, what guarantees the LLM doesn't treat them as facts — the technical detail lives there.
+  Author notes are a feature of [SciPot](https://docs.scipot.ai/trust-mechanics/context-attachments), the extraction engine behind KB2B. If you're curious about the internal mechanics — how they're injected into the prompt, what guarantees the LLM doesn't treat them as facts — the technical detail lives there.
 </Note>

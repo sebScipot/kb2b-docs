@@ -7,7 +7,7 @@ lang: "en"
 
 ## What the Constitution is
 
-The **Constitution** of a POT is a small set of **constitutional axioms** — foundational facts kb2b treats as definitional truth about that account. Their POT Score is **1.0**, the maximum possible.
+The **Constitution** of a POT is a small set of **constitutional axioms** — foundational facts KB2B treats as definitional truth about that account. Their POT Score is **1.0**, the maximum possible.
 
 Typical examples for a customer account:
 
@@ -24,9 +24,9 @@ You typically have **between 3 and 7 axioms** per POT. More than that usually me
 
 ## Why they matter
 
-Constitutional axioms are the **reference point against which kb2b measures everything else**:
+Constitutional axioms are the **reference point against which KB2B measures everything else**:
 
-- When a fact is extracted from a new document, kb2b checks whether it **supports, refines, or contradicts** any axiom. A contradiction triggers a resolution workflow (see Contradictions).
+- When a fact is extracted from a new document, KB2B checks whether it **supports, refines, or contradicts** any axiom. A contradiction triggers a resolution workflow (see Contradictions).
 - Queries touching an area covered by an axiom receive the constitutional information at maximum confidence.
 - Removing or modifying an axiom **triggers score re-propagation** across the knowledge graph.
 
@@ -36,15 +36,15 @@ That's why they're **immune to stance penalties** — no team vote can erode an 
 
 Only a designated **Human Curator** of the POT can create, edit, remove, or promote a fact to constitutional. This is by design: the POT's epistemic integrity depends on axioms being under expert human control.
 
-In kb2b this maps to the workspace admin role managing the POT's Constitution by default. If your team separates the operational admin role from the Human Curator role, configure permissions from **Settings → Team** in kb2b (dedicated docs page in progress).
+In KB2B this maps to the workspace admin role managing the POT's Constitution by default. If your team separates the operational admin role from the Human Curator role, configure permissions from **Settings → Team** in KB2B (dedicated docs page in progress).
 
 ## How to create or edit axioms
 
-1. Navigate to **`/dashboard/knowledge/constitution`** in kb2b.
+1. Navigate to **`/dashboard/knowledge/constitution`** in KB2B.
 2. You'll see the list of current axioms — each one expandable to show the POT facts that support or contradict it.
 3. Click **"Add Axiom"** to open the form:
    - Write the axiom in clear, falsifiable natural language.
-   - kb2b runs a **Claude-powered pre-validation** that checks whether the axiom:
+   - KB2B runs a **Claude-powered pre-validation** that checks whether the axiom:
      - Falls outside the POT's declared domain (rejection)
      - Contradicts existing axioms (warning)
      - Overlaps with another axiom (merge suggestion)
@@ -75,12 +75,12 @@ Removing a constitutional axiom is a deliberate act: it triggers score re-propag
 1. Open the Constitution page.
 2. Select the axiom.
 3. Click **"Downgrade"** (drops to Verified 0.85) or **"Remove"** (deletes outright).
-4. kb2b will ask for confirmation because the action is costly to reverse.
+4. KB2B will ask for confirmation because the action is costly to reverse.
 
 Every change is logged with who did it, when, and what effect it had on the rest of the POT's scores.
 
 ## On the full mechanic
 
-The theoretical definition of the Constitution, score propagation, typed relationships between facts (edges), expert curation, and contradiction resolution live in the [official SciPot documentation](https://docs.scipot.ai). This page covers only what a kb2b admin needs to manage it day-to-day.
+The theoretical definition of the Constitution, score propagation, typed relationships between facts (edges), expert curation, and contradiction resolution live in the [official SciPot documentation](https://docs.scipot.ai). This page covers only what a KB2B admin needs to manage it day-to-day.
 
 _Page in progress Phase 1 — form screenshots and validation examples coming in Phase 2._

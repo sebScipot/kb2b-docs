@@ -5,7 +5,7 @@ description: "Los 3 a 7 axiomas que definen lo que tu POT cree son la pieza con 
 lang: "es"
 ---
 
-La Constitución es la base de cada POT en kb2b — entre 3 y 7 axiomas con POT Score 1.0 que definen lo que es verdad por afirmación en tu cuenta. Si los aciertas, todo el resto del conocimiento se compone correctamente encima. Si los fallas, terminas con un POT que marca como ruido contradicciones reales, deja que hechos viejos pisen a los nuevos, o responde con seguridad a preguntas fuera de su dominio.
+La Constitución es la base de cada POT en KB2B — entre 3 y 7 axiomas con POT Score 1.0 que definen lo que es verdad por afirmación en tu cuenta. Si los aciertas, todo el resto del conocimiento se compone correctamente encima. Si los fallas, terminas con un POT que marca como ruido contradicciones reales, deja que hechos viejos pisen a los nuevos, o responde con seguridad a preguntas fuera de su dominio.
 
 La mayoría de equipos lo hace mal la primera vez. No porque el concepto sea difícil, sino porque la tentación es escribir la versión que suena bien en una presentación en vez de la versión que de verdad restringe decisiones.
 
@@ -85,13 +85,13 @@ Por cada candidato restante, pregunta qué permitiría el sistema sin él:
 | 6 — Interlocutores Laura/Juan | El equipo manda emails al contacto equivocado y pierde semanas | ✅ |
 | 8 — Specs firmadas por R+D antes de Verified | Cualquier asistente operativo puede meter una especificación errónea sin filtro | ✅ |
 | 9 — Scope exclusion | Preguntas sobre cobranza reciben respuestas con facts no autoritativos | ✅ |
-| 11 — Reunión trimestral primer martes | Útil pero el calendario lo lleva otro sistema; no es load-bearing en kb2b | ❌ |
+| 11 — Reunión trimestral primer martes | Útil pero el calendario lo lleva otro sistema; no es load-bearing en KB2B | ❌ |
 
 Pasan 6. Por debajo del techo de 7, todas cargando peso. Listo.
 
 ### La Constitución final
 
-Desde **Conocimiento → Constitución** en kb2b, los 6 axiomas se añaden uno a uno con el botón **Agregar Axioma** (cada uno pasa por la validación previa con Claude descrita en la [referencia](/es/admin/constitucion-del-pot)).
+Desde **Conocimiento → Constitución** en KB2B, los 6 axiomas se añaden uno a uno con el botón **Agregar Axioma** (cada uno pasa por la validación previa con Claude descrita en la [referencia](/es/admin/constitucion-del-pot)).
 
 <Note>
 Los 6 que mantuvimos comparten un rasgo: cada uno implica un comportamiento claro que el sistema debería producir. El axioma 8 significa que un fact extraído de Slack jamás superará a una spec firmada por R+D del mismo POT Score. El axioma 9 significa que las preguntas sobre cobranza reciben "este POT no cubre eso" en vez de una respuesta alucinada. Los 5 que descartamos no implicaban ningún comportamiento. Esa es la prueba.
@@ -109,11 +109,11 @@ Una Constitución sana evoluciona, pero despacio. Cadencia típica de amendments
 
 Si estás amendando la Constitución cada mes, los axiomas no están cargando peso — son descripciones del estado actual, no principios. Empújalos abajo a facts `Verified` y reescribe la Constitución como la parte que se queda quieta.
 
-Cuando amendas, sigue el procedimiento de la [referencia de Constitución](/es/admin/constitucion-del-pot#eliminar-o-degradar-un-axioma) — la versión previa queda en el audit log, los facts derivados re-scoran y kb2b registra quién hizo el cambio.
+Cuando amendas, sigue el procedimiento de la [referencia de Constitución](/es/admin/constitucion-del-pot#eliminar-o-degradar-un-axioma) — la versión previa queda en el audit log, los facts derivados re-scoran y KB2B registra quién hizo el cambio.
 
 ## Qué pasa cuando te equivocas con un axioma
 
-Te vas a equivocar. La opción de amendar existe porque kb2b lo asume.
+Te vas a equivocar. La opción de amendar existe porque KB2B lo asume.
 
 Dos fallos recuperables:
 
@@ -127,7 +127,7 @@ El fallo irrecuperable es **no tener Constitución en absoluto**. En ese punto t
 
 Cualquiera puede meter tus documentos en cualquier sistema de retrieval. Los documentos no son diferenciados.
 
-Lo diferenciado es la apuesta que has hecho sobre qué es verdad en tu cuenta — qué axiomas la anclan, qué exclusiones de scope la bordean, qué contradicciones tienen prioridad crítica. Eso es la Constitución. Eso es lo que kb2b te deja hacer explícito, versionado y auditable.
+Lo diferenciado es la apuesta que has hecho sobre qué es verdad en tu cuenta — qué axiomas la anclan, qué exclusiones de scope la bordean, qué contradicciones tienen prioridad crítica. Eso es la Constitución. Eso es lo que KB2B te deja hacer explícito, versionado y auditable.
 
 Un POT sin Constitución es una caja de búsqueda. Un POT con un manifiesto de 30 axiomas es teatro. Un POT con 3 a 7 axiomas falsables, que definen scope y defendibles es un sistema que sabe lo que sabe.
 

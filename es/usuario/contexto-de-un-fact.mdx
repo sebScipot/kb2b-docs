@@ -1,11 +1,11 @@
 ---
 title: "Contexto de un fact"
 sidebarTitle: "Contexto de un fact"
-description: "Los chips ámbar que aparecen bajo cada fact te dicen qué notas del autor estaban activas cuando kb2b extrajo ese fact. Trazabilidad de la extracción, en una línea."
+description: "Los chips ámbar que aparecen bajo cada fact te dicen qué notas del autor estaban activas cuando KB2B extrajo ese fact. Trazabilidad de la extracción, en una línea."
 lang: "es"
 ---
 
-Cuando un fact se extrae de un documento que tiene [notas del autor](/es/usuario/notas-del-autor) adjuntas, kb2b guarda en el fact qué notas estaban en juego en ese momento. Esos chips ámbar bajo el fact son la pista visual de ese contexto.
+Cuando un fact se extrae de un documento que tiene [notas del autor](/es/usuario/notas-del-autor) adjuntas, KB2B guarda en el fact qué notas estaban en juego en ese momento. Esos chips ámbar bajo el fact son la pista visual de ese contexto.
 
 Es trazabilidad de un nivel por encima de la provenance estándar: la provenance te dice _de qué documento vino el fact_; los chips de contexto te dicen _bajo qué encuadre se leyó ese documento_.
 
@@ -32,7 +32,7 @@ No es un bug: si no ves chips bajo un fact, normalmente es por una de tres razon
 
 ## Cuando una nota fue borrada después de extraer
 
-Si un compañero borra una nota del autor **después** de que se hayan extraído facts con ella en juego, los facts no pierden la pista — kb2b se la guarda. En vez de un chip ámbar normal, ves uno gris con línea discontinua y el texto **"Adjunto eliminado"**.
+Si un compañero borra una nota del autor **después** de que se hayan extraído facts con ella en juego, los facts no pierden la pista — KB2B se la guarda. En vez de un chip ámbar normal, ves uno gris con línea discontinua y el texto **"Adjunto eliminado"**.
 
 Eso es deliberado:
 
@@ -47,7 +47,7 @@ Cuando el equipo se pregunta _"este fact se extrajo raro, ¿qué guía había?"_
 Tres usos concretos:
 
 1. **Auditoría rápida.** Un fact parece descolocado. Miras los chips: _"ah, este documento tenía la nota 'Material de marketing del proveedor X'_". Tiene sentido — el fact refleja una afirmación de marketing, no un hecho del dominio. Lo curas como tal (👎 o re-categorizado).
-2. **Confianza al compartir.** Al exportar o citar un fact en un informe interno, ver los chips te recuerda qué framing usó kb2b para extraerlo. Si el framing era "draft", quizá no quieras citar el fact todavía.
+2. **Confianza al compartir.** Al exportar o citar un fact en un informe interno, ver los chips te recuerda qué framing usó KB2B para extraerlo. Si el framing era "draft", quizá no quieras citar el fact todavía.
 3. **Detectar deriva.** Si un documento se subió hace 6 meses con cierta nota y la nota desapareció, ves "Adjunto eliminado" en todos los facts asociados. Pista clara de que la guía cambió en algún momento — útil cuando algo en el POT empieza a comportarse distinto.
 
 ## Cómo crear las notas que aparecen aquí
@@ -65,5 +65,5 @@ Los chips son solo el lado de **lectura**. Para crear o modificar las notas que 
 Las dos se complementan. La provenance es la prueba; el contexto es el cómo.
 
 <Note>
-  El detalle técnico de cómo se guarda esto (campo `context_attachment_ids_used` en cada fact, semántica de borrado) está en la [documentación de SciPot](https://docs.scipot.ai/trust-mechanics/context-attachments). En kb2b lo ves siempre como chips — no necesitas tocar el campo directamente.
+  El detalle técnico de cómo se guarda esto (campo `context_attachment_ids_used` en cada fact, semántica de borrado) está en la [documentación de SciPot](https://docs.scipot.ai/trust-mechanics/context-attachments). En KB2B lo ves siempre como chips — no necesitas tocar el campo directamente.
 </Note>

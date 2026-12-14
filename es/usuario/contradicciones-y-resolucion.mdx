@@ -1,7 +1,7 @@
 ---
 title: "Contradicciones y resolución"
 sidebarTitle: "Contradicciones"
-description: "Cuando dos hechos del POT se contradicen, kb2b los marca y abre un workflow en dos fases para que el equipo aporte evidencia y un curador resuelva."
+description: "Cuando dos hechos del POT se contradicen, KB2B los marca y abre un workflow en dos fases para que el equipo aporte evidencia y un curador resuelva."
 lang: "es"
 ---
 
@@ -13,11 +13,11 @@ Si vas ingestando documentos y transcripciones a un POT, **tarde o temprano dos 
 - Una reunión menciona "el interlocutor único es Carlos" — un contrato dice "interlocutor único es Laura"
 - Un informe trimestral dice "creciendo al 12% YoY" — la presentación al inversor dice "8% YoY"
 
-Sin gestión, esto se convierte en ruido — kb2b respondería con baja confianza o se contradiría a sí mismo según qué hecho recuperara. La **resolución de contradicciones** es el flujo formal para que el equipo decida cuál vale.
+Sin gestión, esto se convierte en ruido — KB2B respondería con baja confianza o se contradiría a sí mismo según qué hecho recuperara. La **resolución de contradicciones** es el flujo formal para que el equipo decida cuál vale.
 
 ## Cómo se detecta
 
-kb2b detecta contradicciones automáticamente cuando ingesta un hecho nuevo:
+KB2B detecta contradicciones automáticamente cuando ingesta un hecho nuevo:
 
 1. Para cada hecho nuevo, busca hechos semánticamente similares ya existentes en el POT.
 2. Un LLM evalúa si la relación es: `supports`, `refines`, `derives_from` o **`contradicts`**.
@@ -33,7 +33,7 @@ Las contradicciones aparecen en **dos sitios**:
 
 ### Severidades
 
-kb2b clasifica cada contradicción por su **peso**:
+KB2B clasifica cada contradicción por su **peso**:
 
 | Peso | Severidad | Color | Significado |
 |---|---|---|---|
@@ -45,7 +45,7 @@ La severidad se calcula automáticamente del peso del edge — no se asigna manu
 
 ### AI Triage
 
-Cuando hay **3 o más contradicciones activas**, kb2b muestra un panel de Triage automatizado con recomendaciones de Claude: agrupa contradicciones relacionadas, sugiere por dónde empezar, y resume los conflictos. **No resuelve por ti** — sólo te ayuda a priorizar.
+Cuando hay **3 o más contradicciones activas**, KB2B muestra un panel de Triage automatizado con recomendaciones de Claude: agrupa contradicciones relacionadas, sugiere por dónde empezar, y resume los conflictos. **No resuelve por ti** — sólo te ayuda a priorizar.
 
 ## El workflow en dos fases
 
@@ -91,7 +91,7 @@ Cuando hay evidencia suficiente, alguien con permisos toma la decisión final. H
 
 Cada resolución puede incluir **notas** explicando el rationale.
 
-Cuando se confirma, kb2b muta el edge en SciPot: `contradicts` → `resolved_contradiction`, marca quién resolvió y cuándo, guarda las notas, y aplica los deltas finales de score.
+Cuando se confirma, KB2B muta el edge en SciPot: `contradicts` → `resolved_contradiction`, marca quién resolvió y cuándo, guarda las notas, y aplica los deltas finales de score.
 
 ## Revertir una resolución
 
@@ -107,12 +107,12 @@ Solo quien resolvió puede revertir su propia resolución. Otros editores pueden
 
 Cuando un hecho `Constitutional` (POT Score 1.0) participa en una contradicción:
 
-- kb2b **muestra un warning amber explícito** en la UI: _"Este hecho contradice un axioma constitucional. Resolverlo en contra del axioma requiere intervención de administrador."_
+- KB2B **muestra un warning amber explícito** en la UI: _"Este hecho contradice un axioma constitucional. Resolverlo en contra del axioma requiere intervención de administrador."_
 - **NO bloquea** la resolución técnicamente — la decisión queda en el responsable.
 - El warning es para que pienses dos veces: si vas a tumbar un axioma, lo apropiado es ir a [Constitución del POT](/es/admin/constitucion-del-pot) y degradarlo o eliminarlo formalmente con repropagación de scores.
 
 <Warning>
-  El whitepaper de SciPot describe los axiomas como "immune to stance penalties". En kb2b la implementación actual es **warning-aware**, no **bloqueo-duro**: la UI te advierte pero permite la acción. Si tu organización necesita bloqueo real (auditoría regulatoria, compliance), confírmalo con tu admin antes de operar sobre contradicciones que tocan axiomas.
+  El whitepaper de SciPot describe los axiomas como "immune to stance penalties". En KB2B la implementación actual es **warning-aware**, no **bloqueo-duro**: la UI te advierte pero permite la acción. Si tu organización necesita bloqueo real (auditoría regulatoria, compliance), confírmalo con tu admin antes de operar sobre contradicciones que tocan axiomas.
 </Warning>
 
 ## Qué queda registrado (audit trail)
@@ -132,7 +132,7 @@ Las contradicciones resueltas se conservan en un panel separado: **"Mis resoluci
 ## Notificaciones
 
 <Info>
-  En esta versión kb2b **NO envía notificaciones push** cuando:
+  En esta versión KB2B **NO envía notificaciones push** cuando:
   - Se detecta una contradicción nueva
   - Alguien toma una stance en una contradicción que te concierne
   - Se resuelve una contradicción que tú originaste o votaste

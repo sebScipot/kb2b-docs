@@ -5,7 +5,7 @@ description: "How to organize meetings and documents with projects and reusable 
 lang: "en"
 ---
 
-kb2b lets you organize what you ingest into the POT with **two complementary systems**: projects (one per meeting or document) and tags (up to 19, free-form). Neither creates new POTs — everything still feeds the account's POT. What changes is how you can filter later and what provenance each extracted fact carries.
+KB2B lets you organize what you ingest into the POT with **two complementary systems**: projects (one per meeting or document) and tags (up to 19, free-form). Neither creates new POTs — everything still feeds the account's POT. What changes is how you can filter later and what provenance each extracted fact carries.
 
 ## Projects
 
@@ -42,7 +42,7 @@ To keep tags discoverable and consistent, use category prefixes:
 | `CATEGORY/` | Content kind | `CATEGORY/retro`, `CATEGORY/discovery` |
 | `TYPE/` | Document nature | `TYPE/contract`, `TYPE/email`, `TYPE/transcript` |
 
-This isn't mandatory — kb2b accepts any tag — but it keeps things sane once you have >20 tags.
+This isn't mandatory — KB2B accepts any tag — but it keeps things sane once you have >20 tags.
 
 ### Rules
 
@@ -53,7 +53,7 @@ This isn't mandatory — kb2b accepts any tag — but it keeps things sane once 
 
 ## What happens when you ask something
 
-When kb2b extracts facts from your documents and meetings, each fact inherits the source tags:
+When KB2B extracts facts from your documents and meetings, each fact inherits the source tags:
 
 ```
 source.tags = ["project:acme-migration", "tag:team-sales", "tag:client-acme"]
@@ -70,7 +70,7 @@ That means later you can filter queries by source: _"Only answers based on facts
 
 | Entity | What it groups | Who manages it |
 |---|---|---|
-| **Workspace** | Everything: users + POTs + projects + tags. 1 workspace = 1 organization in kb2b. | Workspace owner. |
+| **Workspace** | Everything: users + POTs + projects + tags. 1 workspace = 1 organization in KB2B. | Workspace owner. |
 | **POT** | The knowledge (facts, edges, constitution) of **one account** or domain. 1 account = 1 POT. | The POT's Human Curator. |
 | **Project** | Meetings and documents from an initiative. Lives at the workspace level, not per POT. | Any member with edit permissions. |
 | **Tag** | Free-form reusable labels. Workspace-level. | Any member. |

@@ -9,7 +9,7 @@ Uploading documents is the most direct way to populate a POT with knowledge that
 
 ## Supported formats
 
-kb2b currently accepts the following formats directly from the Documents screen:
+KB2B currently accepts the following formats directly from the Documents screen:
 
 | Extension | Type |
 |---|---|
@@ -37,7 +37,7 @@ If you exceed the limit, you get an HTTP `413 Payload Too Large` error. The fix:
 
 1. Navigate to **Documents** in the sidebar (`/dashboard/documents`).
 2. Drag the file onto the drop zone, or use the file picker.
-3. kb2b starts ingesting immediately — you'll see the document in the list with `pending` or `processing` status.
+3. KB2B starts ingesting immediately — you'll see the document in the list with `pending` or `processing` status.
 4. When the process finishes (seconds for short texts, several minutes for large PDFs), the status moves to `completed` and the number of extracted facts appears.
 
 ## What happens under the hood
@@ -49,14 +49,14 @@ Every document goes through four phases:
 3. **Extract** — Claude reads each chunk and extracts atomic facts with their initial POT Score, keywords and possible relationships to other facts already in the POT.
 4. **Insert** — facts enter the POT's graph. If a new fact contradicts an existing one, a contradiction is raised for the team at [Contradictions and resolution](/en/user/contradictions-and-resolution).
 
-[SciPot](https://docs.scipot.ai) runs this whole chain underneath — kb2b gives you the UI and the persistence, SciPot extracts and scores.
+[SciPot](https://docs.scipot.ai) runs this whole chain underneath — KB2B gives you the UI and the persistence, SciPot extracts and scores.
 
 ## Provenance — full traceability
 
 Every extracted fact keeps a link to the **specific chunk** of the document it came from. That means:
 
 - In chat, when a fact appears as a citation, you can follow the traceability back to the exact text in the document.
-- If you update the document and re-ingest it, kb2b detects which facts change, which are preserved and which become obsolete.
+- If you update the document and re-ingest it, KB2B detects which facts change, which are preserved and which become obsolete.
 - In audits or team discussions, _"where did this come from"_ always has an answer.
 
 ## Tags and projects
@@ -92,11 +92,11 @@ Three health signs after an upload:
 - **Start small.** Upload 2-3 representative documents before doing a mass dump. Look at the extracted facts. Confirm the POT is learning what you expect it to learn.
 - **Tag at upload, not later.** Initial tagging is 10x easier than re-tagging later.
 - **Authoritative documents first.** Signed contracts, official specs, final internal policies — material that deserves a high POT Score. Informal material (notes, drafts) goes after.
-- **If you have a lot of similar material, consider consolidating it** into a single well-structured document before uploading. Better for kb2b to parse one coherent PDF than 30 stray files on the same topic.
+- **If you have a lot of similar material, consider consolidating it** into a single well-structured document before uploading. Better for KB2B to parse one coherent PDF than 30 stray files on the same topic.
 
 ## Optional next step — Author notes
 
-Before extracting a document, you can attach [author notes](/en/user/author-notes): short text that guides how kb2b interprets the content when extracting facts, without becoming a fact itself. Useful when the document is third-party marketing, an unsigned draft, or an export from an external system whose branding isn't yours. They show up as amber chips under every extracted fact.
+Before extracting a document, you can attach [author notes](/en/user/author-notes): short text that guides how KB2B interprets the content when extracting facts, without becoming a fact itself. Useful when the document is third-party marketing, an unsigned draft, or an export from an external system whose branding isn't yours. They show up as amber chips under every extracted fact.
 
 <Note>
   Content processed by SciPot during ingestion is sent to LLM providers (Claude). That data is processed in memory and is not retained for model training, per agreements with the providers. See [Trust and data](/en/legal/trust-and-data) for the details.
