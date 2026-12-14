@@ -245,7 +245,7 @@
         "header": "Producto",
         "items": [
           { "label": "kb2b", "href": "https://kb2b.app" },
-          { "label": "Precios", "href": "https://kb2b.app#pricing" }
+          { "label": "Precios", "href": "https://kb2b.app/?lang=es#talk" }
         ]
       },
       {

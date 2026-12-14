@@ -9,7 +9,7 @@ lang: "es"
 
 Para una evaluación inicial de seguridad y cumplimiento — estado actual, sin adornos:
 
-- **La infraestructura principal y el almacenamiento y procesamiento de datos corren en la Unión Europea.** La aplicación corre en Fly.io en Frankfurt (`fra`); los datos viven en AWS `eu-central-1` (bases de datos, ficheros, colas y el índice vectorial en Amazon S3 Vectors). La captura y transcripción de audio de reuniones (Recall.ai, `eu-central-1`) y la analítica de producto (PostHog EU cloud) también corren en la UE. Nota transitoria: los backups congelados en EE.UU. están programados para eliminarse antes del 2026-08-16.
+- **La infraestructura principal y el almacenamiento y procesamiento de datos corren en la Unión Europea.** La aplicación corre en Fly.io en Frankfurt (`fra`); los datos viven en AWS `eu-central-1` (bases de datos, ficheros, colas y el índice vectorial en Amazon S3 Vectors). La captura y transcripción de audio de reuniones (Recall.ai, `eu-central-1`) y la analítica de producto (PostHog EU cloud) también corren en la UE.
 - **Qué se sigue procesando en EE.UU.:** la inferencia LLM (OpenAI, Anthropic) bajo sus términos comerciales de API, y el email transaccional (Resend) — ver la tabla de sub-procesadores más abajo.
 - **Retención y borrado:** política única por tipo de dato en la [sección de abajo](#retención-y-borrado). Lo esencial: el audio de reuniones expira solo (7 días en el proveedor); el resto se conserva hasta que lo borras, y el borrado es real — en cascada a facts, embeddings, ficheros y copia del proveedor, con salida de backups en 35 días como máximo.
 - **Consentimiento de grabación documentado** — ver [Política de grabación](/es/legal/politica-de-grabacion).

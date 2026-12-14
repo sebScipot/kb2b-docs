@@ -9,7 +9,7 @@ lang: "en"
 
 For an initial security and compliance evaluation — current state, stated plainly:
 
-- **Primary infrastructure and data storage and processing run in the European Union.** The app runs on Fly.io in Frankfurt (`fra`); data lives in AWS `eu-central-1` (databases, files, queues, and the vector index on Amazon S3 Vectors). Meeting audio capture and transcription (Recall.ai, `eu-central-1`) and product analytics (PostHog EU cloud) also run in the EU. Transitional note: frozen US backups are scheduled for deletion by 2026-08-16.
+- **Primary infrastructure and data storage and processing run in the European Union.** The app runs on Fly.io in Frankfurt (`fra`); data lives in AWS `eu-central-1` (databases, files, queues, and the vector index on Amazon S3 Vectors). Meeting audio capture and transcription (Recall.ai, `eu-central-1`) and product analytics (PostHog EU cloud) also run in the EU.
 - **What still processes in the US:** LLM inference (OpenAI, Anthropic) under their commercial API terms, and transactional email (Resend) — see the sub-processor table below.
 - **Retention and deletion:** one policy per data type in the [section below](#retention-and-deletion). The short version: meeting audio expires on its own (7 days at the provider); everything else is kept until you delete it, and deletion is real — cascading to facts, embeddings, files and the provider's copy, out of backups within 35 days at most.
 - **Recording consent documented** — see [Recording policy](/en/legal/recording-policy).
