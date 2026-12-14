@@ -6,6 +6,8 @@
  * Behavior:
  *   - Lists the last N=10 kb2b web versions verbatim from kb2b/CHANGELOG.md
  *   - Lists the last N=8 kb2b-desktop versions from git tags
+ *   - Visible lowercase "kb2b" is written "KB2B" (identifiers, domains,
+ *     URLs, code, comments and the kb2b-desktop button labels are kept)
  *   - For ES, content is shown as-is (CHANGELOG is mostly English already);
  *     full per-locale translation is a Phase 2+ concern. A banner explains.
  *
@@ -34,6 +36,49 @@ const N_WEB = 10;
 const N_DESKTOP = 8;
 
 const CHECK_ONLY = process.argv.includes('--check');
+
+// Brand casing: the product is written "KB2B" in visible text. Lowercase
+// "kb2b" is kept where it is an identifier rather than the product name:
+// domains and emails (kb2b.app, privacy@kb2b.app), URLs, inline code and
+// fenced code blocks, MDX/HTML comments, package names (@kb2b/ui),
+// repo/path names and slugs (kb2b-desktop, kb2b/CHANGELOG.md), file names
+// (kb2b.ts), snake_case identifiers (kb2b_topup_pack_id), and the quoted
+// kb2b-desktop button labels "Link with kb2b" / "Vincular con kb2b".
+const PROTECTED_SPANS = [
+  /```[\s\S]*?(?:```|$)/g,            // fenced code blocks
+  /~~~[\s\S]*?(?:~~~|$)/g,            // fenced code blocks (tildes)
+  /\{\/\*[\s\S]*?\*\/\}/g,             // MDX comments {/* ... */}
+  /<!--[\s\S]*?-->/g,                 // HTML comments
+  /(`+)[^`]*?\1/g,                    // inline code
+  /\]\([^)\s]*(?:\s+"[^"]*")?\)/g,       // markdown link/image destinations
+  /<(?:https?|mailto):[^>]*>/g,        // autolinks
+  /\b(?:https?|mailto):[^\s<>)"']+/g,  // bare URLs and mailto links
+  /"Link with kb2b"|"Vincular con kb2b"|“Link with kb2b”|“Vincular con kb2b”|«Link with kb2b»|«Vincular con kb2b»/g,
+];
+
+// Standalone lowercase "kb2b": not glued to an identifier character on either
+// side, not preceded by a dot (docs.kb2b.app) and not followed by a dot plus
+// a word character (kb2b.app, kb2b.ts). A sentence-final "kb2b." is renamed.
+const BRAND_RE = /(?<![A-Za-z0-9_@.\/-])kb2b(?![A-Za-z0-9_@\/-]|\.[A-Za-z0-9])/g;
+
+function applyBrandCasing(text) {
+  const spans = [];
+  for (const re of PROTECTED_SPANS) {
+    for (const m of text.matchAll(re)) {
+      if (m[0].length) spans.push([m.index, m.index + m[0].length]);
+    }
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = '';
+  let pos = 0;
+  const rename = (chunk) => chunk.replace(BRAND_RE, 'KB2B');
+  for (const [start, end] of spans) {
+    if (start < pos) continue; // nested inside an earlier protected span
+    out += rename(text.slice(pos, start)) + text.slice(start, end);
+    pos = end;
+  }
+  return out + rename(text.slice(pos));
+}
 
 function readWebVersions(n) {
   if (!fs.existsSync(WEB_CHANGELOG)) {
@@ -146,8 +191,8 @@ function main() {
   console.log(`Web changelog: ${web.length} versions`);
   console.log(`Desktop tags: ${desktop.length} (${desktop.map(t => t.tag).join(', ')})`);
 
-  const esNext = buildEs(web, desktop);
-  const enNext = buildEn(web, desktop);
+  const esNext = applyBrandCasing(buildEs(web, desktop));
+  const enNext = applyBrandCasing(buildEn(web, desktop));
 
   if (CHECK_ONLY) {
     const esDrift = esNext !== fs.readFileSync(ES_PAGE, 'utf8');
@@ -166,4 +211,8 @@ function main() {
   console.log(`✓ wrote ${EN_PAGE}`);
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { applyBrandCasing };
