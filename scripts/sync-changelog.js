@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 /**
- * sync-changelog.js — regenerates es/cambios.mdx and en/changelog.mdx from
- * kb2b/CHANGELOG.md plus kb2b-desktop git tags.
+ * sync-changelog.js — updates the generated block of es/cambios.mdx and
+ * en/changelog.mdx from kb2b/CHANGELOG.md plus kb2b-desktop git tags.
  *
  * Behavior:
  *   - Lists the last N=10 kb2b web versions verbatim from kb2b/CHANGELOG.md
  *   - Lists the last N=8 kb2b-desktop versions from git tags
+ *   - Replaces ONLY the content between the changelog:start and
+ *     changelog:end markers. Everything outside the markers
+ *     (frontmatter, AUTO-GENERATED comment, Highlights / Novedades, Info
+ *     banner, trailing content) is kept byte for byte.
+ *   - If a page lacks exactly one start marker followed by one end marker,
+ *     the script exits with an error and writes nothing.
  *   - Visible lowercase "kb2b" is written "KB2B" (identifiers, domains,
  *     URLs, code, comments and the kb2b-desktop button labels are kept)
  *   - For ES, content is shown as-is (CHANGELOG is mostly English already);
@@ -116,30 +122,16 @@ function readDesktopTags(n) {
   }
 }
 
-function buildEs(webVersions, desktopTags) {
-  const today = new Date().toISOString().slice(0, 10);
+function buildBlock(webVersions, desktopTags, locale) {
   const webBlock = webVersions.length
     ? webVersions.join('\n\n')
-    : '_No hay versiones publicadas todavía._';
+    : (locale === 'es' ? '_No hay versiones publicadas todavía._' : '_No published versions yet._');
   const desktopBlock = desktopTags.length
     ? desktopTags.map(t => `- **${t.tag}** (${t.date}) — ${t.subject}`).join('\n')
-    : '_No hay tags todavía._';
+    : (locale === 'es' ? '_No hay tags todavía._' : '_No tags yet._');
 
-  return `---
-title: "Cambios"
-sidebarTitle: "Cambios"
-description: "Notas de versión de kb2b (web) y kb2b Desktop, en formato Keep a Changelog."
-lang: "es"
----
-
-{/* AUTO-GENERATED: scripts/sync-changelog.js writes this file from kb2b/CHANGELOG.md and kb2b-desktop git tags. Do not edit manually — changes between the markers will be overwritten. Last sync: ${today}. */}
-
-<Info>
-  El contenido detallado del log está originalmente en inglés (es un changelog técnico). Cuando un cambio afecta la UI o la experiencia del usuario, los títulos y descripciones se traducen aquí.
-</Info>
-
-{/* changelog:start */}
-
+  // Content that goes BETWEEN the markers (markers excluded).
+  return `\n
 ## kb2b (web)
 
 ${webBlock}
@@ -148,40 +140,41 @@ ${webBlock}
 
 ${desktopBlock}
 
-{/* changelog:end */}
 `;
 }
 
-function buildEn(webVersions, desktopTags) {
-  const today = new Date().toISOString().slice(0, 10);
-  const webBlock = webVersions.length
-    ? webVersions.join('\n\n')
-    : '_No published versions yet._';
-  const desktopBlock = desktopTags.length
-    ? desktopTags.map(t => `- **${t.tag}** (${t.date}) — ${t.subject}`).join('\n')
-    : '_No tags yet._';
+const START_MARKER = '{/* changelog:start */}';
+const END_MARKER = '{/* changelog:end */}';
 
-  return `---
-title: "Changelog"
-sidebarTitle: "Changelog"
-description: "Release notes for kb2b (web) and kb2b Desktop, Keep a Changelog format."
-lang: "en"
----
+function countOccurrences(text, needle) {
+  let n = 0;
+  let i = text.indexOf(needle);
+  while (i !== -1) {
+    n++;
+    i = text.indexOf(needle, i + needle.length);
+  }
+  return n;
+}
 
-{/* AUTO-GENERATED: scripts/sync-changelog.js writes this file from kb2b/CHANGELOG.md and kb2b-desktop git tags. Do not edit manually — changes between the markers will be overwritten. Last sync: ${today}. */}
-
-{/* changelog:start */}
-
-## kb2b (web)
-
-${webBlock}
-
-## kb2b Desktop
-
-${desktopBlock}
-
-{/* changelog:end */}
-`;
+// Returns `page` with only the content between the changelog markers replaced
+// by `block`. Throws if the markers are missing, duplicated or out of order.
+function replaceBetweenMarkers(page, block, label) {
+  const starts = countOccurrences(page, START_MARKER);
+  const ends = countOccurrences(page, END_MARKER);
+  if (starts !== 1 || ends !== 1) {
+    throw new Error(
+      `${label}: expected exactly one ${START_MARKER} and one ${END_MARKER} marker, ` +
+      `found ${starts} start and ${ends} end marker(s); refusing to rewrite the file`
+    );
+  }
+  const start = page.indexOf(START_MARKER) + START_MARKER.length;
+  const end = page.indexOf(END_MARKER);
+  if (end < start) {
+    throw new Error(
+      `${label}: ${END_MARKER} appears before ${START_MARKER}; refusing to rewrite the file`
+    );
+  }
+  return page.slice(0, start) + block + page.slice(end);
 }
 
 function main() {
@@ -191,28 +184,43 @@ function main() {
   console.log(`Web changelog: ${web.length} versions`);
   console.log(`Desktop tags: ${desktop.length} (${desktop.map(t => t.tag).join(', ')})`);
 
-  const esNext = applyBrandCasing(buildEs(web, desktop));
-  const enNext = applyBrandCasing(buildEn(web, desktop));
+  const pages = [
+    { file: ES_PAGE, locale: 'es' },
+    { file: EN_PAGE, locale: 'en' },
+  ];
+
+  // Compute every page first; write nothing if any page is invalid.
+  let results;
+  try {
+    results = pages.map(({ file, locale }) => {
+      const current = fs.readFileSync(file, 'utf8');
+      const block = applyBrandCasing(buildBlock(web, desktop, locale));
+      const next = replaceBetweenMarkers(current, block, path.relative(DOCS_ROOT, file));
+      return { file, current, next };
+    });
+  } catch (e) {
+    console.error(`✗ ${e.message}`);
+    process.exit(1);
+  }
 
   if (CHECK_ONLY) {
-    const esDrift = esNext !== fs.readFileSync(ES_PAGE, 'utf8');
-    const enDrift = enNext !== fs.readFileSync(EN_PAGE, 'utf8');
-    if (esDrift || enDrift) {
-      console.error(`✗ drift detected — run \`npm run sync:changelog\` to regenerate`);
+    const drift = results.filter(r => r.next !== r.current);
+    if (drift.length) {
+      console.error(`✗ drift detected in ${drift.map(r => path.relative(DOCS_ROOT, r.file)).join(', ')} — run \`npm run sync:changelog\` to regenerate`);
       process.exit(1);
     }
     console.log(`✓ changelog pages in sync`);
     process.exit(0);
   }
 
-  fs.writeFileSync(ES_PAGE, esNext);
-  fs.writeFileSync(EN_PAGE, enNext);
-  console.log(`✓ wrote ${ES_PAGE}`);
-  console.log(`✓ wrote ${EN_PAGE}`);
+  for (const { file, next } of results) {
+    fs.writeFileSync(file, next);
+    console.log(`✓ wrote ${file}`);
+  }
 }
 
 if (require.main === module) {
   main();
 }
 
-module.exports = { applyBrandCasing };
+module.exports = { applyBrandCasing, buildBlock, replaceBetweenMarkers };
