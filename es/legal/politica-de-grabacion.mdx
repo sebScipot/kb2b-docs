@@ -9,20 +9,20 @@ lang: "es"
 
 ## Resumen
 
-kb2b Desktop graba audio local de tus reuniones (micrófono y audio del sistema) cuando tú lo inicias explícitamente. El audio lo transcribe nuestro proveedor de grabación (Recall.ai, UE); la transcripción se procesa en el backend de kb2b y se almacena en tu workspace.
+KB2B Desktop graba audio local de tus reuniones (micrófono y audio del sistema) cuando tú lo inicias explícitamente. El audio lo transcribe nuestro proveedor de grabación (Recall.ai, UE); la transcripción se procesa en el backend de KB2B y se almacena en tu workspace.
 
 ## Retención
 
-- **Audio raw**: la copia del proveedor de grabación (Recall.ai, UE) se borra automáticamente a las 168 horas (7 días) — e inmediatamente al borrar la reunión. kb2b guarda una copia archivada en su propio storage (AWS, UE — `eu-central-1`) mientras exista la reunión; al borrarla, se borra también.
+- **Audio raw**: la copia del proveedor de grabación (Recall.ai, UE) se borra automáticamente a las 168 horas (7 días) — e inmediatamente al borrar la reunión. KB2B guarda una copia archivada en su propio storage (AWS, UE — `eu-central-1`) mientras exista la reunión; al borrarla, se borra también.
 - **Transcripciones**: se conservan mientras exista la reunión; al borrarla, se borran también.
 - **Facts extraídos**: se conservan mientras exista tu knowledge base (POT); se eliminan al borrar la reunión.
 
 ## Borrado
 
-Borrar una reunión desde la app elimina de forma permanente su transcripción y todos los facts extraídos (incluidos sus embeddings de búsqueda) del knowledge base, la copia archivada del audio y la transcripción cruda del storage de kb2b, y la copia del proveedor en Recall.ai. Los datos borrados desaparecen también de los backups a medida que expiran, en 35 días como máximo.
+Borrar una reunión desde la app elimina de forma permanente su transcripción y todos los facts extraídos (incluidos sus embeddings de búsqueda) del knowledge base, la copia archivada del audio y la transcripción cruda del storage de KB2B, y la copia del proveedor en Recall.ai. Los datos borrados desaparecen también de los backups a medida que expiran, en 35 días como máximo.
 
 ## Consentimiento
 
-El usuario que inicia la grabación es responsable de informar y obtener consentimiento de los demás participantes según la jurisdicción aplicable. kb2b muestra un indicador visible en macOS cuando una grabación está activa.
+El usuario que inicia la grabación es responsable de informar y obtener consentimiento de los demás participantes según la jurisdicción aplicable. KB2B muestra un indicador visible en macOS cuando una grabación está activa.
 
 _Resto del contenido legal pendiente — se generará desde la página oficial._

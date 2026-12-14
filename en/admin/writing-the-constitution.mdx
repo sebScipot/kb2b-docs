@@ -5,7 +5,7 @@ description: "The 3 to 7 axioms that define what your POT believes are the highe
 lang: "en"
 ---
 
-The Constitution is the foundation of every kb2b POT — 3 to 7 axioms at POT Score 1.0 that define what's true by assertion in your account. Get it right and the rest of the knowledge composes correctly on top. Get it wrong and you have a POT that flags real contradictions as noise, lets stale facts override new ones, or confidently answers questions outside its scope.
+The Constitution is the foundation of every KB2B POT — 3 to 7 axioms at POT Score 1.0 that define what's true by assertion in your account. Get it right and the rest of the knowledge composes correctly on top. Get it wrong and you have a POT that flags real contradictions as noise, lets stale facts override new ones, or confidently answers questions outside its scope.
 
 Most teams get it wrong on the first try. Not because the concept is hard, but because the temptation is to write the version that sounds good in a slide deck instead of the version that actually constrains decisions.
 
@@ -85,13 +85,13 @@ For each remaining candidate, ask what the system would silently allow without i
 | 6 — Contacts Laura/Juan | The team emails the wrong contact and loses weeks | ✅ |
 | 8 — Specs signed off by R&D before Verified | Any operational assistant can sneak a wrong spec in unfiltered | ✅ |
 | 9 — Scope exclusion | Questions about collections receive answers from non-authoritative facts | ✅ |
-| 11 — Quarterly meeting first Tuesday | Useful but the calendar tool owns it; not load-bearing in kb2b | ❌ |
+| 11 — Quarterly meeting first Tuesday | Useful but the calendar tool owns it; not load-bearing in KB2B | ❌ |
 
 Six pass. Under the 7-axiom ceiling, all load-bearing. Done.
 
 ### The final Constitution
 
-From **Knowledge → Constitution** in kb2b, the 6 axioms get added one by one with the **Add Axiom** button (each runs through the Claude-powered pre-validation described in the [reference](/en/admin/pot-constitution)).
+From **Knowledge → Constitution** in KB2B, the 6 axioms get added one by one with the **Add Axiom** button (each runs through the Claude-powered pre-validation described in the [reference](/en/admin/pot-constitution)).
 
 <Note>
 The 6 we kept share a trait: each implies a clear behavior the system should produce. Axiom 8 means a fact extracted from Slack will never outrank an R&D-signed spec at the same POT Score. Axiom 9 means questions about collections receive "this POT doesn't cover that" instead of a hallucinated answer. The 5 we cut implied no behavior. That's the test.
@@ -109,11 +109,11 @@ A healthy Constitution evolves, but slowly. Typical amendment cadence:
 
 If you're amending the Constitution monthly, the axioms aren't load-bearing — they're descriptions of current state, not principles. Push them down to `Verified` facts and rewrite the Constitution as the part that stays still.
 
-When you do amend, follow the procedure in the [Constitution reference](/en/admin/pot-constitution#removing-or-downgrading-an-axiom) — the prior version stays in the audit log, derived facts re-score, and kb2b logs who made the change.
+When you do amend, follow the procedure in the [Constitution reference](/en/admin/pot-constitution#removing-or-downgrading-an-axiom) — the prior version stays in the audit log, derived facts re-score, and KB2B logs who made the change.
 
 ## What happens when you get an axiom wrong
 
-You will. The amendment option exists because kb2b assumes it.
+You will. The amendment option exists because KB2B assumes it.
 
 Two recoverable failures:
 
@@ -127,7 +127,7 @@ The unrecoverable failure is **not having a Constitution at all**. At that point
 
 Anyone can pour your documents into any retrieval system. The documents aren't differentiated.
 
-What's differentiated is the wager you've made about what's true in your account — which axioms anchor it, which scope exclusions bound it, which contradictions get critical priority. That's the Constitution. That's the part kb2b lets you make explicit, versioned, and audit-trailed.
+What's differentiated is the wager you've made about what's true in your account — which axioms anchor it, which scope exclusions bound it, which contradictions get critical priority. That's the Constitution. That's the part KB2B lets you make explicit, versioned, and audit-trailed.
 
 A POT without a Constitution is a search box. A POT with a 30-axiom manifesto is theater. A POT with 3 to 7 falsifiable, scope-defining, defendable axioms is a system that knows what it knows.
 

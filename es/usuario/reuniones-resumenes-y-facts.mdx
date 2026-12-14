@@ -5,7 +5,7 @@ description: "Qué ocurre después de grabar una reunión: el resumen auto-gener
 lang: "es"
 ---
 
-Esta página cubre **el lado web** de las reuniones — qué ves en `kb2b.app/dashboard/meetings/[id]` después de que una grabación termina. Para grabar reuniones desde el escritorio, ver [kb2b Desktop](/es/escritorio/grabar-reunion).
+Esta página cubre **el lado web** de las reuniones — qué ves en `kb2b.app/dashboard/meetings/[id]` después de que una grabación termina. Para grabar reuniones desde el escritorio, ver [KB2B Desktop](/es/escritorio/grabar-reunion).
 
 ## El ciclo completo
 
@@ -27,31 +27,31 @@ Cuando entras a `/dashboard/meetings/[id]`, lo que ves depende del status. Si to
 
 ## Resumen de la reunión
 
-kb2b genera un **resumen markdown completo** de la reunión usando Claude. Características:
+KB2B genera un **resumen markdown completo** de la reunión usando Claude. Características:
 
-- **Per-idioma.** Si tu equipo trabaja en español pero un cliente en inglés vio la reunión, puedes generar el resumen en ambos. kb2b cachea cada idioma por separado (`summariesJson.es`, `summariesJson.en`).
+- **Per-idioma.** Si tu equipo trabaja en español pero un cliente en inglés vio la reunión, puedes generar el resumen en ambos. KB2B cachea cada idioma por separado (`summariesJson.es`, `summariesJson.en`).
 - **Estructurado.** Incluye contexto, participantes, agenda recorrida, decisiones tomadas, próximas acciones, **una sección `## Highlights`** y, opcionalmente, sentimientos o aspectos no verbales destacables.
 - **Cached.** Una vez generado, no se regenera salvo que cambies de idioma o pidas un refresh manual.
 
 ## Highlights
 
-Los **highlights** son los puntos clave de la reunión — auto-extraídos por kb2b desde la sección `## Highlights` del resumen markdown:
+Los **highlights** son los puntos clave de la reunión — auto-extraídos por KB2B desde la sección `## Highlights` del resumen markdown:
 
 - **3–7 highlights típicos** por reunión.
 - Cada uno con **timestamp** apuntando al momento exacto de la transcripción.
-- Si la reunión no tiene título manual, kb2b usa **el primer highlight como título** en la lista de meetings.
+- Si la reunión no tiene título manual, KB2B usa **el primer highlight como título** en la lista de meetings.
 - Los highlights NO son facts independientes del POT — son resúmenes narrativos de la reunión específica.
 
 ## Facts extraídos al POT
 
-Aparte del resumen narrativo, kb2b ingesta la transcripción al POT como un **documento más**, y SciPot extrae **facts** estructurados:
+Aparte del resumen narrativo, KB2B ingesta la transcripción al POT como un **documento más**, y SciPot extrae **facts** estructurados:
 
 - Cada fact tiene su **POT Score** y nivel (Extracted, Inferred, etc.).
 - Cada fact apunta a **citas exactas** de la transcripción (provenance: nombre del archivo + offset).
 - Si algún fact **contradice un axioma** de la Constitución, se dispara el workflow de contradicciones (ver [Constitución del POT](/es/admin/constitucion-del-pot)).
 - Los facts heredan los **tags y proyecto** asignados a la reunión.
 
-En la página de detalle de reunión, la sección **"Facts extraídos"** carga lazy (al hacer scroll o expandir). Te da una vista rápida de qué sabe ahora kb2b que no sabía antes.
+En la página de detalle de reunión, la sección **"Facts extraídos"** carga lazy (al hacer scroll o expandir). Te da una vista rápida de qué sabe ahora KB2B que no sabía antes.
 
 ## Chat sobre la reunión específica
 

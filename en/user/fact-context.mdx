@@ -1,11 +1,11 @@
 ---
 title: "Fact context"
 sidebarTitle: "Fact context"
-description: "The amber chips under each fact tell you which author notes were in scope when kb2b extracted that fact. Extraction traceability, in one line."
+description: "The amber chips under each fact tell you which author notes were in scope when KB2B extracted that fact. Extraction traceability, in one line."
 lang: "en"
 ---
 
-When a fact is extracted from a document that has [author notes](/en/user/author-notes) attached, kb2b records which notes were in play at that moment. The amber chips under a fact are the visual trace of that context.
+When a fact is extracted from a document that has [author notes](/en/user/author-notes) attached, KB2B records which notes were in play at that moment. The amber chips under a fact are the visual trace of that context.
 
 It's traceability one level up from standard provenance: provenance tells you _which document the fact came from_; context chips tell you _under what framing that document was read_.
 
@@ -32,7 +32,7 @@ Not a bug: if you don't see chips under a fact, it's usually one of three reason
 
 ## When a note was deleted after extraction
 
-If a teammate deletes an author note **after** facts were extracted with it in scope, the facts don't lose the trace — kb2b keeps it. Instead of a normal amber chip, you see a muted gray one with a dashed border and the label **"Attachment deleted"**.
+If a teammate deletes an author note **after** facts were extracted with it in scope, the facts don't lose the trace — KB2B keeps it. Instead of a normal amber chip, you see a muted gray one with a dashed border and the label **"Attachment deleted"**.
 
 That's deliberate:
 
@@ -47,7 +47,7 @@ When the team asks _"this fact came out odd, what guidance was there?"_, the chi
 Three concrete uses:
 
 1. **Quick audit.** A fact looks off. You glance at the chips: _"ah, this document had the note 'Vendor X marketing material'"_. Makes sense — the fact reflects a marketing claim, not a domain truth. You curate it accordingly (👎 or re-categorize).
-2. **Confidence when sharing.** When exporting or quoting a fact in an internal report, seeing the chips reminds you what framing kb2b used to extract it. If the framing was "draft", maybe you don't want to quote the fact yet.
+2. **Confidence when sharing.** When exporting or quoting a fact in an internal report, seeing the chips reminds you what framing KB2B used to extract it. If the framing was "draft", maybe you don't want to quote the fact yet.
 3. **Detecting drift.** A document was uploaded six months ago with a certain note, and the note has since disappeared. You see "Attachment deleted" on every associated fact. Clear signal that the guidance changed at some point — useful when something in the POT starts behaving differently.
 
 ## How to create the notes that produce these chips
@@ -65,5 +65,5 @@ The chips are only the **reading** side. To create or modify the notes that gene
 The two complement each other. Provenance is the proof; context is the how.
 
 <Note>
-  The technical detail of how this is stored (a `context_attachment_ids_used` field on each fact, deletion semantics) lives in the [SciPot docs](https://docs.scipot.ai/trust-mechanics/context-attachments). In kb2b you always see it as chips — you don't need to touch the field directly.
+  The technical detail of how this is stored (a `context_attachment_ids_used` field on each fact, deletion semantics) lives in the [SciPot docs](https://docs.scipot.ai/trust-mechanics/context-attachments). In KB2B you always see it as chips — you don't need to touch the field directly.
 </Note>

@@ -1,7 +1,7 @@
 ---
 title: "Contradictions and resolution"
 sidebarTitle: "Contradictions"
-description: "When two POT facts contradict each other, kb2b flags them and opens a two-phase workflow for the team to provide evidence and a curator to resolve."
+description: "When two POT facts contradict each other, KB2B flags them and opens a two-phase workflow for the team to provide evidence and a curator to resolve."
 lang: "en"
 ---
 
@@ -13,11 +13,11 @@ If you keep ingesting documents and transcripts into a POT, **sooner or later tw
 - A meeting mentions "the single point of contact is Carlos" — a contract says "single point of contact is Laura"
 - A quarterly report says "growing 12% YoY" — the investor deck says "8% YoY"
 
-Without management this becomes noise — kb2b would answer with low confidence or contradict itself depending on which fact got retrieved. **Contradiction resolution** is the formal flow for the team to decide which one stands.
+Without management this becomes noise — KB2B would answer with low confidence or contradict itself depending on which fact got retrieved. **Contradiction resolution** is the formal flow for the team to decide which one stands.
 
 ## How they're detected
 
-kb2b detects contradictions automatically as it ingests a new fact:
+KB2B detects contradictions automatically as it ingests a new fact:
 
 1. For each new fact, it looks for semantically similar facts already in the POT.
 2. An LLM evaluates whether the relationship is: `supports`, `refines`, `derives_from`, or **`contradicts`**.
@@ -33,7 +33,7 @@ Contradictions show up in **two places**:
 
 ### Severities
 
-kb2b classifies each contradiction by its **weight**:
+KB2B classifies each contradiction by its **weight**:
 
 | Weight | Severity | Color | Meaning |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Severity is computed automatically from the edge weight — not manually assigne
 
 ### AI Triage
 
-When there are **3 or more active contradictions**, kb2b shows an automated Triage panel with Claude-powered recommendations: it groups related contradictions, suggests where to start, and summarizes the conflicts. **It does not resolve for you** — it only helps you prioritize.
+When there are **3 or more active contradictions**, KB2B shows an automated Triage panel with Claude-powered recommendations: it groups related contradictions, suggests where to start, and summarizes the conflicts. **It does not resolve for you** — it only helps you prioritize.
 
 ## The two-phase workflow
 
@@ -91,7 +91,7 @@ Once there's enough evidence, someone with permissions makes the final call. The
 
 Each resolution can include **notes** explaining the rationale.
 
-When confirmed, kb2b mutates the edge in SciPot: `contradicts` → `resolved_contradiction`, marks who resolved and when, stores the notes, and applies the final score deltas.
+When confirmed, KB2B mutates the edge in SciPot: `contradicts` → `resolved_contradiction`, marks who resolved and when, stores the notes, and applies the final score deltas.
 
 ## Reverting a resolution
 
@@ -107,12 +107,12 @@ Only the person who resolved can revert their own resolution. Other editors can 
 
 When a `Constitutional` fact (POT Score 1.0) participates in a contradiction:
 
-- kb2b **shows an explicit amber warning** in the UI: _"This fact contradicts a constitutional axiom. Resolving against the axiom requires administrator intervention."_
+- KB2B **shows an explicit amber warning** in the UI: _"This fact contradicts a constitutional axiom. Resolving against the axiom requires administrator intervention."_
 - It does **NOT block** the resolution technically — the call stays with the responsible person.
 - The warning is there so you think twice: if you're about to tear down an axiom, the right move is to go to [POT Constitution](/en/admin/pot-constitution) and downgrade or remove it formally with score re-propagation.
 
 <Warning>
-  The SciPot whitepaper describes axioms as "immune to stance penalties". In kb2b the current implementation is **warning-aware**, not **hard-block**: the UI warns you but lets the action through. If your organization needs real blocking (regulatory audit, compliance), confirm with your admin before operating on contradictions that touch axioms.
+  The SciPot whitepaper describes axioms as "immune to stance penalties". In KB2B the current implementation is **warning-aware**, not **hard-block**: the UI warns you but lets the action through. If your organization needs real blocking (regulatory audit, compliance), confirm with your admin before operating on contradictions that touch axioms.
 </Warning>
 
 ## What gets logged (audit trail)
@@ -132,7 +132,7 @@ Resolved contradictions are kept in a separate panel: **"My resolutions"** (your
 ## Notifications
 
 <Info>
-  In this version kb2b **does NOT send push notifications** when:
+  In this version KB2B **does NOT send push notifications** when:
   - A new contradiction is detected
   - Someone takes a stance on a contradiction that involves you
   - A contradiction you originated or voted on is resolved
